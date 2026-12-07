@@ -1,0 +1,3409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendidikan Pancasila Kelas VIII - Platform Quiz &amp; Ulangan Harian (Kemendikbudristek 2023)</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & TEMA MERAH GARUDA (#B91C1C), NAVY (#0F172A), EMAS (#D97706)
+           ========================================================================== */
+        :root {
+            --garuda-50: #fef2f2;
+            --garuda-100: #fee2e2;
+            --garuda-200: #fecaca;
+            --garuda-600: #b91c1c;
+            --garuda-700: #991b1b;
+            --garuda-800: #7f1d1d;
+
+            --navy-700: #1e293b;
+            --navy-800: #0f172a;
+            --navy-900: #020617;
+
+            --gold-50: #fffbeb;
+            --gold-100: #fef3c7;
+            --gold-600: #d97706;
+            --gold-700: #b45309;
+
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-900: #0f172a;
+
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 18px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.09);
+            --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.24);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-900);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Proteksi anti-seleksi teks saat mode ulangan harian aktif */
+        body.exam-locked {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGASI TAB
+           ========================================================================== */
+        .app-header {
+            background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 58%, var(--garuda-800) 100%);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: var(--shadow-md);
+            border-bottom: 3px solid var(--garuda-600);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--garuda-600), var(--garuda-800));
+            border: 2px solid var(--gold-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(185, 28, 28, 0.45);
+        }
+
+        .brand-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .brand-subtitle {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+        }
+
+        .header-kkm-pill {
+            background: var(--gold-600);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            border: 1px solid #fde047;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.09);
+            padding: 5px;
+            border-radius: 12px;
+        }
+
+        .nav-btn {
+            border: none;
+            background: transparent;
+            color: #e2e8f0;
+            padding: 8px 13px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .nav-btn.active {
+            background: var(--garuda-600);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(185, 28, 28, 0.5);
+        }
+
+        /* ==========================================================================
+           3. LAYOUT & KOMPONEN KARTU BERANDA
+           ========================================================================== */
+        main.main-content {
+            flex: 1;
+            padding: 22px 0 48px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-banner {
+            background: linear-gradient(125deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--garuda-700) 100%);
+            color: #ffffff;
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-left: 5px solid var(--gold-600);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.24);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            color: #fef08a;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero-desc {
+            font-size: 13.5px;
+            color: #e2e8f0;
+            max-width: 720px;
+        }
+
+        .hero-kkm-box {
+            background: rgba(2, 6, 23, 0.62);
+            border: 1.5px solid var(--gold-600);
+            border-radius: var(--radius-lg);
+            padding: 14px 20px;
+            text-align: center;
+            min-width: 156px;
+        }
+
+        .hero-kkm-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fde047;
+            font-weight: 800;
+        }
+
+        .hero-kkm-val {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+            margin: 4px 0;
+        }
+
+        .hero-kkm-sub {
+            font-size: 11px;
+            color: #cbd5e1;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy-800);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 18px;
+        }
+
+        .chapter-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .chapter-card-top {
+            padding: 13px 18px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+            border-bottom: 2px solid var(--garuda-600);
+        }
+
+        .chapter-card.mixed .chapter-card-top {
+            background: linear-gradient(135deg, var(--garuda-700), var(--navy-900));
+            border-bottom: 2px solid var(--gold-600);
+        }
+
+        .chapter-pill {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .chapter-card-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chapter-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-bottom: 8px;
+        }
+
+        .chapter-desc {
+            font-size: 13px;
+            color: var(--slate-600);
+            flex: 1;
+            margin-bottom: 14px;
+        }
+
+        .mixed-selector-box {
+            background: var(--gold-50);
+            border: 1px solid #fde68a;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+
+        .mixed-radio-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .mixed-radio-pill {
+            flex: 1;
+            text-align: center;
+            padding: 6px 8px;
+            border: 1.5px solid var(--slate-300);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #ffffff;
+            color: var(--slate-700);
+            transition: all 0.15s;
+        }
+
+        .mixed-radio-pill.active {
+            border-color: var(--garuda-600);
+            background: var(--garuda-600);
+            color: #ffffff;
+        }
+
+        .chapter-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--slate-100);
+            gap: 8px;
+        }
+
+        .chapter-meta {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--slate-600);
+        }
+
+        /* ==========================================================================
+           4. TOMBOL & FORMULIR
+           ========================================================================== */
+        .btn {
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--garuda-600);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--garuda-700);
+        }
+
+        .btn-navy {
+            background: var(--navy-800);
+            color: #ffffff;
+        }
+
+        .btn-navy:hover:not(:disabled) {
+            background: var(--garuda-600);
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--slate-700);
+            border: 1px solid var(--slate-300);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: var(--slate-100);
+        }
+
+        .btn-emerald {
+            background: var(--emerald-600);
+            color: #ffffff;
+        }
+
+        .btn-emerald:hover:not(:disabled) {
+            background: var(--emerald-700);
+        }
+
+        .btn-warning {
+            background: var(--gold-100);
+            color: var(--gold-700);
+            border: 1px solid #fcd34d;
+        }
+
+        .btn-warning.active {
+            background: var(--gold-600);
+            color: #ffffff;
+            border-color: var(--gold-600);
+        }
+
+        .btn-danger-soft {
+            background: var(--garuda-50);
+            color: var(--garuda-700);
+            border: 1px solid var(--garuda-200);
+        }
+
+        .btn-danger-soft:hover {
+            background: var(--garuda-100);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--slate-700);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--slate-300);
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            color: var(--slate-900);
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--navy-800);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           5. MODAL IDENTITAS, KONFIRMASI & OVERLAY PENGAWAS ANTI-CURANG 3 LAPIS
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 530px;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--navy-800), var(--garuda-700));
+            color: #ffffff;
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .radio-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 500px) {
+            .radio-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .radio-cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .radio-card {
+            border: 2px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: block;
+        }
+
+        .radio-card input {
+            display: none;
+        }
+
+        .radio-card.selected {
+            border-color: var(--garuda-600);
+            background: var(--garuda-50);
+        }
+
+        .radio-card-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--navy-900);
+        }
+
+        .radio-card-sub {
+            font-size: 11px;
+            color: var(--slate-600);
+            margin-top: 2px;
+        }
+
+        /* OVERLAY PENGAWAS ANTI-CURANG 3 LAPIS */
+        .proctor-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(127, 29, 29, 0.98);
+            color: #ffffff;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .proctor-overlay.open {
+            display: flex;
+        }
+
+        .proctor-warning-box {
+            background: var(--navy-900);
+            border: 3px solid #f87171;
+            border-radius: var(--radius-xl);
+            max-width: 520px;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+            animation: shakeBox 0.35s ease-in-out;
+        }
+
+        @keyframes shakeBox {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .proctor-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--garuda-600);
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            border: 3px solid var(--gold-600);
+        }
+
+        /* ==========================================================================
+           6. TAMPILAN UJIAN / QUIZ AKTIF
+           ========================================================================== */
+        .exam-header-bar {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .badge-navy { background: #e0e7ff; color: var(--navy-800); }
+        .badge-garuda { background: var(--garuda-100); color: var(--garuda-700); }
+        .badge-gold { background: var(--gold-100); color: var(--gold-700); }
+        .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+        .badge-proctor { background: var(--navy-900); color: #fde047; border: 1.5px solid var(--garuda-600); }
+        .badge-proctor-alert { background: var(--garuda-600); color: #ffffff; border: 1.5px solid #fde047; }
+
+        .timer-box {
+            background: var(--navy-800);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 16px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-box.danger {
+            background: var(--garuda-600);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.78; }
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 275px;
+            gap: 18px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin: 12px 0 18px;
+            line-height: 1.6;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: #ffffff;
+            border: 2px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 12px 14px;
+            font-size: 14px;
+            color: var(--slate-800);
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--navy-800);
+            background: var(--slate-50);
+        }
+
+        .option-btn.selected {
+            border-color: var(--navy-800);
+            background: #eff6ff;
+            font-weight: 600;
+        }
+
+        .option-btn.correct {
+            border-color: var(--emerald-600);
+            background: var(--emerald-50);
+            color: var(--emerald-700);
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--garuda-600);
+            background: var(--garuda-50);
+            color: var(--garuda-700);
+            font-weight: 700;
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--slate-100);
+            color: var(--slate-700);
+            font-weight: 800;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected .option-letter {
+            background: var(--navy-800);
+            color: #ffffff;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--emerald-600);
+            color: #ffffff;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--garuda-600);
+            color: #ffffff;
+        }
+
+        .explanation-box {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: var(--radius-lg);
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            font-size: 13.5px;
+            color: #14532d;
+        }
+
+        .explanation-box.is-wrong {
+            background: var(--garuda-50);
+            border-color: var(--garuda-200);
+            color: var(--garuda-800);
+        }
+
+        .question-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--slate-100);
+        }
+
+        .nav-grid-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .num-btn {
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--slate-300);
+            background: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--slate-700);
+            cursor: pointer;
+        }
+
+        .num-btn.answered {
+            background: var(--navy-800);
+            border-color: var(--navy-800);
+            color: #ffffff;
+        }
+
+        .num-btn.doubt {
+            background: var(--gold-600);
+            border-color: var(--gold-600);
+            color: #ffffff;
+        }
+
+        .num-btn.current {
+            outline: 3px solid var(--garuda-600);
+            outline-offset: 1px;
+        }
+
+        /* ==========================================================================
+           7. HASIL SKOR, TABEL REKAP, STATISTIK & PANEL GURU
+           ========================================================================== */
+        .score-banner {
+            border-radius: var(--radius-xl);
+            padding: 28px 20px;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .score-banner.pass {
+            background: linear-gradient(135deg, var(--emerald-700), var(--navy-800));
+        }
+
+        .score-banner.fail {
+            background: linear-gradient(135deg, var(--garuda-700), var(--navy-900));
+        }
+
+        .score-big {
+            font-size: 54px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin: 6px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--slate-500);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--navy-900);
+            margin-top: 4px;
+        }
+
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: left;
+        }
+
+        table.data-table th {
+            background: var(--slate-100);
+            color: var(--slate-700);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--slate-200);
+            white-space: nowrap;
+        }
+
+        table.data-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--slate-100);
+            vertical-align: top;
+        }
+
+        .toast-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--navy-900);
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            z-index: 80;
+            display: none;
+            border-left: 4px solid var(--gold-600);
+        }
+
+        .toast-box.show {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        footer.app-footer {
+            background: var(--navy-900);
+            color: #94a3b8;
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+            border-top: 2px solid var(--garuda-700);
+        }
+
+        @media print {
+            .app-header, .no-print, footer.app-footer {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .panel-card, .stat-card {
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         1. HEADER UTAMA & 4 TAB NAVIGASI
+         ====================================================================== -->
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">PPKn</div>
+                <div>
+                    <div class="brand-title">Pendidikan Pancasila Kelas VIII</div>
+                    <div class="brand-subtitle">
+                        <span>Platform Quiz &amp; Ulangan Harian Kurikulum Merdeka (Kemendikbudristek 2023)</span>
+                        <span class="header-kkm-pill" id="header-kkm-badge">KKM: 85 | Kelas 8A – 8I</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-tabs" aria-label="Navigasi Utama">
+                <button type="button" class="nav-btn active" data-tab="beranda" onclick="switchTab('beranda')">Beranda &amp; Pilih Bab</button>
+                <button type="button" class="nav-btn" data-tab="uraian" onclick="switchTab('uraian')">Latihan Uraian</button>
+                <button type="button" class="nav-btn" data-tab="riwayat" onclick="switchTab('riwayat')">Riwayat &amp; Rekap Nilai</button>
+                <button type="button" class="nav-btn" data-tab="guru" onclick="switchTab('guru')">Panel Guru</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         2. AREA KONTEN UTAMA
+         ====================================================================== -->
+    <main class="main-content">
+        <div class="container" id="app-root"></div>
+    </main>
+
+    <!-- ======================================================================
+         3. MODAL IDENTITAS SISWA & PENGATURAN MODE
+         ====================================================================== -->
+    <div class="modal-backdrop" id="prep-modal" role="dialog" aria-modal="true" aria-labelledby="prep-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="chapter-pill" id="prep-badge">BAB 1</span>
+                    <h3 id="prep-modal-title" style="font-size: 16.5px; font-weight: 800; margin-top: 6px;">Judul Bab</h3>
+                </div>
+                <button type="button" class="btn btn-outline" style="padding: 5px 10px;" onclick="closePrepModal()">Tutup</button>
+            </div>
+            <form class="modal-body" onsubmit="startExamFromModal(event)">
+                <input type="hidden" id="prep-bab-id">
+
+                <div class="form-group">
+                    <label class="form-label" for="student-name">Nama Lengkap Siswa *</label>
+                    <input type="text" id="student-name" class="form-control" required placeholder="Contoh: Nabila Putri Rahmadani">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="student-class">Kelas (8A – 8I) *</label>
+                        <select id="student-class" class="form-control" required>
+                            <option value="" disabled selected>Pilih Kelas</option>
+                            <option value="8A">8A</option>
+                            <option value="8B">8B</option>
+                            <option value="8C">8C</option>
+                            <option value="8D">8D</option>
+                            <option value="8E">8E</option>
+                            <option value="8F">8F</option>
+                            <option value="8G">8G</option>
+                            <option value="8H">8H</option>
+                            <option value="8I">8I</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="student-absen">Nomor Absen (Opsional, 1–45)</label>
+                        <input type="number" id="student-absen" class="form-control" min="1" max="45" placeholder="Contoh: 12">
+                    </div>
+                </div>
+
+                <!-- Pilihan Jumlah Soal Khusus Ujian Campuran (STS / SAS) -->
+                <div class="form-group" id="mixed-count-group" style="display: none;">
+                    <label class="form-label">Jumlah Soal Ujian Campuran (STS / SAS)</label>
+                    <div class="radio-cards-3" id="mixed-count-cards">
+                        <label class="radio-card" onclick="selectRadioCard('mixed-count-cards', this)">
+                            <input type="radio" name="mixed-count" value="15">
+                            <div class="radio-card-title">15 Soal</div>
+                            <div class="radio-card-sub">3 soal / Bab</div>
+                        </label>
+                        <label class="radio-card selected" onclick="selectRadioCard('mixed-count-cards', this)">
+                            <input type="radio" name="mixed-count" value="25" checked>
+                            <div class="radio-card-title">25 Soal</div>
+                            <div class="radio-card-sub">5 soal / Bab</div>
+                        </label>
+                        <label class="radio-card" onclick="selectRadioCard('mixed-count-cards', this)">
+                            <input type="radio" name="mixed-count" value="50">
+                            <div class="radio-card-title">50 Soal</div>
+                            <div class="radio-card-sub">Semua soal</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pilih Mode Pengerjaan</label>
+                    <div class="radio-cards" id="exam-mode-cards">
+                        <label class="radio-card selected" onclick="selectRadioCard('exam-mode-cards', this); updateModeHint();">
+                            <input type="radio" name="exam-mode" value="quiz" checked>
+                            <div class="radio-card-title">Mode Quiz (Latihan Mandiri)</div>
+                            <div class="radio-card-sub">Koreksi &amp; pembahasan langsung, tanpa penguncian layar</div>
+                        </label>
+                        <label class="radio-card" onclick="selectRadioCard('exam-mode-cards', this); updateModeHint();">
+                            <input type="radio" name="exam-mode" value="ulangan">
+                            <div class="radio-card-title">Mode Ulangan Harian (Pengawas Aktif)</div>
+                            <div class="radio-card-sub">Timer + Pengawas Anti-Curang 3 Lapis (Fullscreen Lock)</div>
+                        </label>
+                    </div>
+                    <div id="mode-hint-text" style="font-size: 12px; color: var(--slate-700); background: var(--slate-100); padding: 9px 12px; border-radius: 8px; margin-top: 8px;"></div>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="shuffle-questions" checked style="width: 16px; height: 16px;">
+                    <label for="shuffle-questions" style="font-size: 13px; font-weight: 600; color: var(--slate-700); cursor: pointer;">Acak urutan soal &amp; pilihan jawaban</label>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+                    <button type="button" class="btn btn-outline" onclick="closePrepModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Mulai kerjakan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         4. OVERLAY PERINGATAN PENGAWAS ANTI-CURANG 3 LAPIS
+         ====================================================================== -->
+    <div class="proctor-overlay" id="proctor-overlay" role="alertdialog" aria-modal="true">
+        <div class="proctor-warning-box">
+            <div class="proctor-icon">!</div>
+            <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fde047; margin-bottom: 6px;">
+                SISTEM PENGAWAS UJIAN ANTI-CURANG 3 LAPIS
+            </div>
+            <h2 id="proctor-alert-title" style="font-size: 21px; font-weight: 900; color: #ffffff; margin-bottom: 10px;">
+                PERINGATAN PELANGGARAN 1 / 3!
+            </h2>
+            <p id="proctor-alert-desc" style="font-size: 14px; color: #e2e8f0; margin-bottom: 14px; line-height: 1.55;">
+                Dilarang membuka tab lain, beralih ke aplikasi lain, menggunakan jendela mengambang / split-screen, atau keluar dari layar penuh selama Ulangan Harian berlangsung!
+            </p>
+            <div id="proctor-alert-reason" style="background: rgba(185, 28, 28, 0.38); border: 1px solid #f87171; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #fef2f2; margin-bottom: 18px;"></div>
+            <button type="button" class="btn btn-primary" style="width: 100%; padding: 12px 18px; font-size: 14px;" onclick="acknowledgeProctorWarning()">
+                Masuk Layar Penuh &amp; Lanjutkan Ujian
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         5. MODAL KONFIRMASI KUSTOM
+         ====================================================================== -->
+    <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+        <div class="modal-card" style="max-width: 410px;">
+            <div class="modal-header">
+                <h3 id="confirm-title" style="font-size: 16px; font-weight: 800;">Konfirmasi</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message" style="font-size: 14px; color: var(--slate-700); margin-bottom: 18px;"></p>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">Batal</button>
+                    <button type="button" class="btn btn-primary" id="confirm-yes-btn">Ya, Lanjutkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         6. NOTIFIKASI TOAST & FOOTER
+         ====================================================================== -->
+    <div class="toast-box" id="toast-box" role="status" aria-live="polite"></div>
+
+    <footer class="app-footer">
+        Pendidikan Pancasila Kelas VIII &bull; Platform Quiz &amp; Ulangan Harian Kurikulum Merdeka (Kemendikbudristek 2023 - Tudi Setiawan dkk.)
+    </footer>
+
+    <!-- ======================================================================
+         7. JAVASCRIPT MURNI: BANK SOAL 50 PG + 10 URAIAN & PENGAWAS 3 LAPIS
+         ====================================================================== -->
+    <script>
+        "use strict";
+
+        // =====================================================================
+        // A. KONSTANTA & DATA 5 BAB SESUAI BUKU TUDI SETIAWAN DKK. (2023)
+        // =====================================================================
+        const CLASS_LIST = ["8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H", "8I"];
+
+        const STORAGE_KEYS = {
+            HISTORY: "ppkn8_kemendikbud2023_history_v2",
+            CUSTOM_Q: "ppkn8_kemendikbud2023_custom_q_v2",
+            SETTINGS: "ppkn8_kemendikbud2023_settings_v2"
+        };
+
+        const CHAPTERS = [
+            {
+                id: "bab1",
+                number: "Bab 1",
+                title: "Pancasila dalam Kehidupan Bangsaku",
+                desc: "Pancasila sebagai Dasar Negara, Pandangan Hidup Bangsa, dan Ideologi Negara dalam kehidupan bermasyarakat, berbangsa, dan bernegara."
+            },
+            {
+                id: "bab2",
+                number: "Bab 2",
+                title: "Pedoman Negaraku",
+                desc: "Perumusan, Pengesahan, Fungsi & Kedudukan UUD NRI Tahun 1945 serta keteladanan para pendiri negara."
+            },
+            {
+                id: "bab3",
+                number: "Bab 3",
+                title: "Peraturan di Negaraku",
+                desc: "Tata Urutan Peraturan Perundang-undangan Nasional berdasarkan UU No. 12 Tahun 2011 dan implementasinya."
+            },
+            {
+                id: "bab4",
+                number: "Bab 4",
+                title: "Melestarikan Budaya Bangsaku",
+                desc: "Pelestarian Tradisi, Kearifan Lokal, Pemajuan & Identitas Budaya Nasional Indonesia."
+            },
+            {
+                id: "bab5",
+                number: "Bab 5",
+                title: "Merawat Keutuhan Bangsa dan Negaraku",
+                desc: "Wawasan Nusantara, Deklarasi Djuanda 13 Desember 1957, dan perilaku menjaga keutuhan NKRI."
+            },
+            {
+                id: "campuran",
+                number: "STS / SAS",
+                title: "Ujian Campuran (STS / SAS)",
+                desc: "Gabungan soal lintas Bab 1–5 dengan pilihan jumlah paket 15 soal, 25 soal, atau 50 soal.",
+                isMixed: true
+            }
+        ];
+
+        // =====================================================================
+        // B. BANK SOAL RESMI 50 BUTIR PILIHAN GANDA (UJI KOMPETENSI BAB 1–5)
+        //    BUKU PENDIDIKAN PANCASILA KELAS VIII KEMENDIKBUDRISTEK 2023
+        // =====================================================================
+        const DEFAULT_MC_QUESTIONS = [
+            // --- BAB 1: PANCASILA DALAM KEHIDUPAN BANGSAKU (10 SOAL) ---
+            {
+                id: "b1_1", bab: "bab1",
+                question: "Pidato Sukarno 1 Juni 1945 tentang lima dasar negara (panca = lima, sila = asas/dasar) bermakna Pancasila sebagai...",
+                options: [
+                    "pandangan hidup bangsa",
+                    "ideologi negara",
+                    "kepribadian bangsa",
+                    "dasar negara"
+                ],
+                answer: 3,
+                explanation: "Pidato Sukarno pada 1 Juni 1945 di hadapan BPUPK merumuskan lima asas/dasar (Pancasila) sebagai fondasi berdirinya negara Indonesia merdeka, yaitu sebagai dasar negara."
+            },
+            {
+                id: "b1_2", bab: "bab1",
+                question: "Pancasila merupakan fundamen, filsafat, jiwa, pikiran, dan hasrat sedalam-dalamnya (filosofische grondslag) di atasnya didirikan negara Indonesia merdeka, disebut sebagai...",
+                options: [
+                    "ideologi negara",
+                    "dasar negara",
+                    "pandangan hidup bangsa",
+                    "kepribadian bangsa"
+                ],
+                answer: 1,
+                explanation: "Filosofische grondslag bermakna fundamen atau dasar filsafat negara yang menjadi landasan berdirinya Negara Kesatuan Republik Indonesia (dasar negara)."
+            },
+            {
+                id: "b1_3", bab: "bab1",
+                question: "Pancasila menjadi landasan penyelenggaraan negara dari pemerintah pusat hingga pemerintah daerah terkecil bermakna kedudukan sebagai...",
+                options: [
+                    "dasar negara",
+                    "pandangan hidup bangsa",
+                    "ideologi negara",
+                    "kepribadian bangsa"
+                ],
+                answer: 0,
+                explanation: "Sebagai dasar negara, Pancasila mengatur seluruh penyelenggaraan ketatanegaraan dan pemerintahan dari tingkat pusat sampai daerah terkecil."
+            },
+            {
+                id: "b1_4", bab: "bab1",
+                question: "Perhatikan pernyataan berikut:\n(1) Memperlakukan teman sesuai harkat martabat manusia\n(2) Tidak mengejek, mengintimidasi, dan mengucilkan teman\n(3) Bergotong royong membersihkan selokan desa\n(4) Menghormati hak berpendapat teman\nPengamalan sila kedua Pancasila ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "1 dan 3",
+                    "2 dan 3",
+                    "2 dan 4"
+                ],
+                answer: 0,
+                explanation: "Sila kedua (Kemanusiaan yang Adil dan Beradab) menekankan pengakuan harkat dan martabat manusia serta menolak perundungan/pengucilan (nomor 1 dan 2)."
+            },
+            {
+                id: "b1_5", bab: "bab1",
+                question: "Pancasila merupakan kristalisasi dari pengalaman hidup dalam sejarah panjang bangsa Indonesia yang membentuk karakter, perilaku, etika, tata nilai, dan norma membuktikan kedudukan sebagai...",
+                options: [
+                    "dasar negara",
+                    "pandangan hidup bangsa",
+                    "ideologi negara",
+                    "kepribadian bangsa"
+                ],
+                answer: 1,
+                explanation: "Sebagai pandangan hidup bangsa (way of life), Pancasila lahir dari kristalisasi nilai luhur sejarah bangsa yang menjadi pedoman etika dan perilaku sehari-hari."
+            },
+            {
+                id: "b1_6", bab: "bab1",
+                question: "Perhatikan pernyataan berikut:\n(1) Memilih hidup sederhana meski mampu secara materi\n(2) Mematuhi peraturan lalu lintas\n(3) Hidup rukun dalam kebersamaan dan solidaritas sosial\n(4) Membayar pajak tepat waktu\nYang BUKAN contoh pengamalan Pancasila sebagai pandangan hidup bangsa ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "1 dan 3",
+                    "2 dan 3",
+                    "2 dan 4"
+                ],
+                answer: 3,
+                explanation: "Mematuhi peraturan lalu lintas (2) dan membayar pajak tepat waktu (4) merupakan kewajiban hukum warga negara yang lebih mencerminkan Pancasila sebagai dasar negara, bukan sekadar etika hidup sehari-hari."
+            },
+            {
+                id: "b1_7", bab: "bab1",
+                question: "Ketika ada kematian seorang warga, warga lain berkumpul di rumah duka menyampaikan belasungkawa dan dukungan emosional merupakan contoh pengamalan Pancasila sebagai...",
+                options: [
+                    "kepribadian bangsa",
+                    "ideologi negara",
+                    "pandangan hidup bangsa",
+                    "dasar negara"
+                ],
+                answer: 2,
+                explanation: "Tradisi takziah, empati, dan solidaritas sosial saat warga berduka merupakan wujud nyata nilai Pancasila sebagai pandangan hidup bangsa dalam kehidupan bermasyarakat."
+            },
+            {
+                id: "b1_8", bab: "bab1",
+                question: "Perhatikan pernyataan berikut:\n(1) Lima nilai filosofis mendasar untuk memandang dan memaknai dunia dan kehidupan\n(2) Panduan menunjukkan arah dan orientasi dalam kehidupan bernegara\n(3) Dasar penyelenggaraan bernegara\n(4) Nilai-nilai dasar dan luhur bangsa Indonesia yang menjadi acuan dalam kehidupan sehari-hari\nPenjelasan Pancasila sebagai pandangan hidup bangsa ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "2 dan 3",
+                    "2 dan 4",
+                    "1 dan 4"
+                ],
+                answer: 3,
+                explanation: "Pancasila sebagai pandangan hidup bangsa merupakan lima nilai filosofis untuk memaknai kehidupan (1) dan nilai luhur yang menjadi acuan sehari-hari (4)."
+            },
+            {
+                id: "b1_9", bab: "bab1",
+                question: "Perhatikan pernyataan berikut:\n(1) Menjadikan nilai luhur Pancasila sebagai cara pandang memandang dunia\n(2) Menjadikan nilai Pancasila sebagai arah dan orientasi berbangsa dan bernegara\n(3) Menyusun perundang-undangan mengacu nilai Pancasila\n(4) Menjadikan Pancasila sebagai panduan mencapai tujuan bernegara\nMencerminkan Pancasila sebagai ideologi negara ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "1 dan 3",
+                    "2 dan 3",
+                    "2 dan 4"
+                ],
+                answer: 3,
+                explanation: "Sebagai ideologi negara, Pancasila berfungsi sebagai cita-cita, arah orientasi berbangsa/bernegara (2), dan panduan mencapai tujuan nasional (4)."
+            },
+            {
+                id: "b1_10", bab: "bab1",
+                question: "Pancasila sebagai panduan yang mengarah pada tercapainya tujuan bernegara yaitu negara yang merdeka, bersatu, berdaulat, adil, dan makmur bermakna Pancasila merupakan...",
+                options: [
+                    "kepribadian bangsa",
+                    "dasar negara",
+                    "pandangan hidup bangsa",
+                    "ideologi negara"
+                ],
+                answer: 3,
+                explanation: "Ideologi negara berperan sebagai sistem gagasan dan pedoman cita-cita untuk mewujudkan tujuan bernegara sebagaimana termaktub dalam Pembukaan UUD NRI Tahun 1945."
+            },
+
+            // --- BAB 2: PEDOMAN NEGARAKU (10 SOAL) ---
+            {
+                id: "b2_1", bab: "bab2",
+                question: "UUD NRI Tahun 1945 telah beberapa kali mengalami proses amendemen. Hal tersebut menunjukkan bahwa UUD NRI Tahun 1945...",
+                options: [
+                    "masih terdapat kekurangan dan kelemahan",
+                    "bersifat supel dan luwes mengikuti zaman",
+                    "bersifat supel dan luwes sesuai tuntutan MPR",
+                    "sangat mudah diubah sesuai keinginan MPR"
+                ],
+                answer: 1,
+                explanation: "Amendemen UUD NRI Tahun 1945 membuktikan sifat konstitusi yang supel dan luwes sehingga mampu menyesuaikan diri dengan dinamika perkembangan zaman dan kebutuhan rakyat."
+            },
+            {
+                id: "b2_2", bab: "bab2",
+                question: "Pernyataan yang tepat mengenai konstitusi adalah bahwa konstitusi...",
+                options: [
+                    "tidak tertulis, sedangkan UUD tertulis",
+                    "tidak sama dengan UUD",
+                    "lebih luas dari UUD",
+                    "lebih rendah dari UUD"
+                ],
+                answer: 2,
+                explanation: "Konstitusi memiliki cakupan yang lebih luas daripada Undang-Undang Dasar (UUD), karena konstitusi mencakup hukum dasar tertulis (UUD) maupun hukum dasar tidak tertulis (konvensi)."
+            },
+            {
+                id: "b2_3", bab: "bab2",
+                question: "Sikap positif peserta didik untuk meneladani suasana kebatinan para pendiri negara dalam perumusan UUD 1945 adalah...",
+                options: [
+                    "mempertahankan pendapat sampai diterima orang lain",
+                    "mengutamakan persatuan dan kesatuan di atas kepentingan pribadi",
+                    "meyakini perbedaan pendapat tidak dibenarkan",
+                    "mengutamakan kepentingan golongan dan kelompok"
+                ],
+                answer: 1,
+                explanation: "Para pendiri negara mengedepankan jiwa musyawarah, lapang dada, serta mengutamakan persatuan dan kesatuan bangsa di atas kepentingan pribadi maupun golongan."
+            },
+            {
+                id: "b2_4", bab: "bab2",
+                question: "Pada masa persidangan BPUPK kedua, Panitia Kecil yang bertugas membahas keuangan dan ekonomi diketuai oleh...",
+                options: [
+                    "Moh. Hatta",
+                    "Muh. Yamin",
+                    "Soepomo",
+                    "Achmad Soebardjo"
+                ],
+                answer: 0,
+                explanation: "Dalam sidang BPUPK kedua (10–17 Juli 1945), dibentuk Panitia Perancang UUD (Ir. Soekarno), Panitia Pembelaan Tanah Air (Abikoesno Tjokrosoejoso), dan Panitia Keuangan dan Ekonomi yang diketuai Drs. Moh. Hatta."
+            },
+            {
+                id: "b2_5", bab: "bab2",
+                question: "Perbuatan peserta didik yang mencerminkan ketaatan terhadap tata tertib yang berlaku di sekolah adalah...",
+                options: [
+                    "menggunakan seragam sekolah dengan lengkap",
+                    "melaksanakan semua perintah guru",
+                    "mengerjakan pekerjaan rumah di sekolah",
+                    "berada di perpustakaan ketika jam belajar"
+                ],
+                answer: 0,
+                explanation: "Memakai seragam sekolah secara lengkap dan rapi sesuai ketentuan adalah bentuk disiplin dan ketaatan langsung terhadap tata tertib sekolah."
+            },
+            {
+                id: "b2_6", bab: "bab2",
+                question: "Sikap yang harus dicontoh dari tokoh-tokoh negara perumus UUD NRI 1945 adalah...",
+                options: [
+                    "idealisme dan separatisme",
+                    "heroisme dan egoisme",
+                    "idealisme dan individualisme",
+                    "patriotisme dan nasionalisme"
+                ],
+                answer: 3,
+                explanation: "Para perumus UUD NRI Tahun 1945 menunjukkan semangat patriotisme (rela berkorban demi tanah air) dan nasionalisme (cinta bangsa dan negara)."
+            },
+            {
+                id: "b2_7", bab: "bab2",
+                question: "Keteladanan para tokoh perumus dan penetap UUD NRI Tahun 1945 dapat diterapkan peserta didik di sekolah dengan cara...",
+                options: [
+                    "mengerjakan setiap tugas sekolah dengan penuh tanggung jawab",
+                    "membantu teman sekelas menjawab soal ulangan",
+                    "membantu guru berharap mendapat nilai baik",
+                    "memilih kegiatan keluarga dibandingkan tugas kelompok"
+                ],
+                answer: 0,
+                explanation: "Mengerjakan setiap tugas sekolah secara mandiri dan penuh tanggung jawab merupakan wujud integritas dan kedisiplinan dalam meneladani para pendiri bangsa."
+            },
+            {
+                id: "b2_8", bab: "bab2",
+                question: "Berdasarkan tabel survei kepatuhan siswa terhadap tata tertib sekolah (Minggu ke-1: 95%, Minggu ke-2: 96%, Minggu ke-3: 98%, Minggu ke-4: 92%) dapat disimpulkan bahwa...",
+                options: [
+                    "peserta didik disiplin paling banyak pada minggu keempat",
+                    "tingkat kedisiplinan paling rendah pada minggu kedua",
+                    "minggu ketiga menunjukkan tingkat kedisiplinan peserta didik sangat baik",
+                    "tidak ada peserta didik yang disiplin"
+                ],
+                answer: 2,
+                explanation: "Pada minggu ketiga persentase kepatuhan mencapai angka tertinggi yaitu 98%, menunjukkan tingkat kedisiplinan peserta didik sangat baik."
+            },
+            {
+                id: "b2_9", bab: "bab2",
+                question: "Tabel ciri peraturan:\nKelompok I: Tertulis, norma agama, wahyu Tuhan\nKelompok II: Tertulis, norma hukum, pejabat berwenang\nKelompok III: Tidak tertulis, norma kesusilaan, lingkungan\nKelompok IV: Tidak tertulis, norma kesopanan, masyarakat\nCiri-ciri konstitusi (UUD) ditunjukkan oleh kelompok...",
+                options: [
+                    "I",
+                    "II",
+                    "III",
+                    "IV"
+                ],
+                answer: 1,
+                explanation: "UUD NRI Tahun 1945 merupakan hukum dasar tertulis (norma hukum) yang ditetapkan oleh lembaga/pejabat berwenang (PPKI/MPR), sesuai Kelompok II."
+            },
+            {
+                id: "b2_10", bab: "bab2",
+                question: "Perhatikan pernyataan berikut:\n(1) Membayar pajak tepat waktu\n(2) Belajar dengan giat dan rajin\n(3) Menggunakan hak pilih pemilu\n(4) Menghormati orang lain\nPerilaku yang mencerminkan pelaksanaan UUD NRI Tahun 1945 Pasal 27 ditunjukkan nomor...",
+                options: [
+                    "(1) dan (2)",
+                    "(1) dan (3)",
+                    "(2) dan (3)",
+                    "(3) dan (4)"
+                ],
+                answer: 0,
+                explanation: "Pasal 27 UUD NRI Tahun 1945 mengatur kewajiban menjunjung hukum dan pemerintahan (membayar pajak tepat waktu) serta upaya bela negara bagi pelajar melalui belajar dengan giat dan rajin."
+            },
+
+            // --- BAB 3: PERATURAN DI NEGARAKU (10 SOAL) ---
+            {
+                id: "b3_1", bab: "bab3",
+                question: "Sekolah dengan tingkat kedisiplinan tinggi dari cara berpakaian, interaksi warga sekolah, dan kompetensi siswa terjadi ketika sekolah menerapkan tata tertib dengan...",
+                options: [
+                    "adil",
+                    "mandiri",
+                    "pesanan",
+                    "tekanan"
+                ],
+                answer: 0,
+                explanation: "Penerapan tata tertib secara adil dan konsisten tanpa pilih kasih membangun budaya disiplin yang sehat di lingkungan sekolah."
+            },
+            {
+                id: "b3_2", bab: "bab3",
+                question: "Dalam penyusunan tata tertib atau aturan di lingkup RT/RW, anggota masyarakat dapat menyampaikan aspirasinya melalui...",
+                options: [
+                    "musyawarah",
+                    "demonstrasi",
+                    "surat kaleng",
+                    "petisi"
+                ],
+                answer: 0,
+                explanation: "Musyawarah warga merupakan forum resmi dan demokratis di tingkat RT/RW untuk menyepakati tata tertib lingkungan secara mufakat."
+            },
+            {
+                id: "b3_3", bab: "bab3",
+                question: "Berdasarkan UU Nomor 12 Tahun 2011, tata urutan peraturan perundang-undangan di Indonesia yang tepat adalah...",
+                options: [
+                    "UUD NRI Tahun 1945, Peraturan Pemerintah, Tap MPR, Undang-undang, Peraturan Daerah",
+                    "UUD NRI Tahun 1945, Tap MPR, Peraturan Daerah, Undang-undang, Peraturan Pemerintah",
+                    "UUD NRI Tahun 1945, Peraturan Daerah, Tap MPR, Undang-undang, Peraturan Pemerintah",
+                    "UUD NRI Tahun 1945, Tap MPR, Undang-undang, Peraturan Pemerintah, Peraturan Daerah"
+                ],
+                answer: 3,
+                explanation: "Urutan hierarki berdasarkan Pasal 7 ayat (1) UU No. 12 Tahun 2011 adalah: UUD NRI Tahun 1945, Tap MPR, UU/Perppu, Peraturan Pemerintah (PP), Perpres, dan Peraturan Daerah (Perda)."
+            },
+            {
+                id: "b3_4", bab: "bab3",
+                question: "Dasar dari pembentukan Peraturan Daerah (Perda) yang dirancang dan disahkan Pemda adalah...",
+                options: [
+                    "Undang-Undang",
+                    "Keputusan Presiden",
+                    "Peraturan Pemerintah",
+                    "Surat Keputusan"
+                ],
+                answer: 0,
+                explanation: "Perda dibentuk dalam rangka penyelenggaraan otonomi daerah dan tugas pembantuan serta merupakan penjabaran lebih lanjut dari Undang-Undang."
+            },
+            {
+                id: "b3_5", bab: "bab3",
+                question: "Persyaratan teknis dalam pembentukan peraturan perundang-undangan seperti sistematika, pemilihan kata, istilah, serta bahasa hukum menunjukkan pemenuhan asas...",
+                options: [
+                    "kejelasan tujuan",
+                    "kejelasan rumusan",
+                    "organ pembentuk",
+                    "kesesuaian"
+                ],
+                answer: 1,
+                explanation: "Sesuai Pasal 5 huruf f UU No. 12 Tahun 2011, asas kejelasan rumusan mewajibkan setiap peraturan memenuhi persyaratan teknis penyusunan, sistematika, pilihan kata, dan bahasa hukum yang jelas."
+            },
+            {
+                id: "b3_6", bab: "bab3",
+                question: "Jika ada keadaan darurat (kegentingan yang memaksa), presiden dapat mengeluarkan suatu peraturan sebagai payung hukum yaitu...",
+                options: [
+                    "Undang-Undang (UU)",
+                    "Peraturan Pemerintah Pengganti Undang-Undang (Perppu)",
+                    "Peraturan Presiden (Perpres)",
+                    "Keputusan Presiden (Keppres)"
+                ],
+                answer: 1,
+                explanation: "Berdasarkan Pasal 22 ayat (1) UUD NRI Tahun 1945, dalam hal ihwal kegentingan yang memaksa, Presiden berhak menetapkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu)."
+            },
+            {
+                id: "b3_7", bab: "bab3",
+                question: "Tahapan yang tepat dalam mengeluarkan suatu Peraturan Daerah (Perda) adalah...",
+                options: [
+                    "perencanaan dan penyusunan, pembahasan, pengesahan dan pengundangan, penyebarluasan",
+                    "perencanaan dan penyusunan, pengesahan dan pengundangan, penyebarluasan, pembahasan",
+                    "pembahasan, pengesahan dan pengundangan, perencanaan dan penyusunan, penyebarluasan",
+                    "perencanaan dan penyusunan, pembahasan, pengesahan dan pengundangan, dan penyerbarluasan"
+                ],
+                answer: 0,
+                explanation: "Proses pembentukan Perda melalui tahapan berurutan: (1) perencanaan dan penyusunan (Propemperda), (2) pembahasan bersama DPRD dan Kepala Daerah, (3) pengesahan/penetapan dan pengundangan dalam Lembaran Daerah, serta (4) penyebarluasan."
+            },
+            {
+                id: "b3_8", bab: "bab3",
+                question: "Alasan warga negara menaati aturan:\n(1) Memastikan keamanan dan keselamatan setiap warga\n(2) Membantu mengatur kehidupan bermasyarakat\n(3) Memberikan rasa aman dan nyaman bagi individu dan masyarakat\n(4) Memberikan jaminan hanya kepada warga tertentu saja\nPentingnya menaati aturan ditunjukkan nomor...",
+                options: [
+                    "(1), (2), dan (4)",
+                    "(1), (2), dan (3)",
+                    "(1), (3), dan (4)",
+                    "(2), (3), dan (4)"
+                ],
+                answer: 1,
+                explanation: "Ketaatan terhadap aturan berfungsi menjamin keamanan dan keselamatan (1), menertibkan kehidupan bermasyarakat (2), serta memberi rasa aman bagi seluruh warga tanpa diskriminasi (3)."
+            },
+            {
+                id: "b3_9", bab: "bab3",
+                question: "Perhatikan pernyataan berikut:\n(1) Membersihkan tempat tidur\n(2) Menghormati semua anggota keluarga\n(3) Menaati rambu-rambu lalu lintas di jalan raya\n(4) Membantu orang tua membersihkan rumah\nTata tertib yang ada di rumah ditunjukkan nomor...",
+                options: [
+                    "(1), (2), dan (3)",
+                    "(1), (2), dan (4)",
+                    "(1), (3), dan (4)",
+                    "(2), (3), dan (4)"
+                ],
+                answer: 1,
+                explanation: "Membersihkan tempat tidur (1), menghormati anggota keluarga (2), dan membantu orang tua membersihkan rumah (4) adalah aturan di lingkungan rumah/keluarga."
+            },
+            {
+                id: "b3_10", bab: "bab3",
+                question: "Pihak yang terlibat dalam penyusunan RUU menjadi UU:\n(1) Dewan Perwakilan Rakyat (DPR)\n(2) Presiden/Pemerintah/Menteri\n(3) Mahkamah Konstitusi (MK)\n(4) Mahkamah Agung (MA)\nLembaga yang terlibat ditunjukkan nomor...",
+                options: [
+                    "(1) dan (2)",
+                    "(1) dan (3)",
+                    "(2) dan (4)",
+                    "(3) dan (4)"
+                ],
+                answer: 0,
+                explanation: "Berdasarkan Pasal 20 UUD NRI Tahun 1945, setiap Rancangan Undang-Undang (RUU) dibahas oleh DPR bersama Presiden untuk mendapat persetujuan bersama."
+            },
+
+            // --- BAB 4: MELESTARIKAN BUDAYA BANGSAKU (10 SOAL) ---
+            {
+                id: "b4_1", bab: "bab4",
+                question: "Perhatikan pernyataan berikut:\n(1) Masyarakat Kalimantan mengolah alam dengan cara nataki\n(2) Masyarakat Labuan Bajo menangkap ikan di laut\n(3) Masyarakat Sunda mengumpulkan padi di lumbung bernama leuit\n(4) Masyarakat Banten bertani sistem hidroponik\nContoh kearifan lokal ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "1 dan 3",
+                    "2 dan 3",
+                    "2 dan 4"
+                ],
+                answer: 1,
+                explanation: "Nataki (konservasi hutan/alam di Kalimantan) dan Leuit (lumbung padi tradisional masyarakat Sunda) merupakan wujud kearifan lokal tradisional yang diwariskan turun-temurun."
+            },
+            {
+                id: "b4_2", bab: "bab4",
+                question: "Tari Saman bukan sekadar ekspresi berbudaya, melainkan refleksi nilai yang hidup di masyarakat. Hal ini berarti budaya merupakan...",
+                options: [
+                    "ekspresi kehidupan bermasyarakat",
+                    "refleksi dari nilai luhur masyarakat",
+                    "tradisi yang diwariskan leluhur",
+                    "penerjemahan adat dan istiadat"
+                ],
+                answer: 1,
+                explanation: "Tari Saman dari Aceh mencerminkan kekompakan, religiusitas, sopan santun, dan kebersamaan sehingga menjadi refleksi dari nilai-nilai luhur yang hidup di masyarakat."
+            },
+            {
+                id: "b4_3", bab: "bab4",
+                question: "Bahasa ibu terancam keberadaannya karena sedikit keluarga mengajarkannya, padahal dijamin Pasal 32 ayat (1) dan (2) UUD NRI Tahun 1945. Pernyataan yang TIDAK sesuai dengan isi paragraf tersebut adalah...",
+                options: [
+                    "banyak generasi muda tidak bisa berbahasa ibu",
+                    "pelestarian bahasa ibu dijamin undang-undang",
+                    "bahasa ibu digunakan berkomunikasi dengan keluarga",
+                    "bahasa ibu harus digunakan di lingkungan sekolah"
+                ],
+                answer: 3,
+                explanation: "Bahasa pengantar resmi dalam pendidikan nasional adalah Bahasa Indonesia, sementara bahasa daerah/bahasa ibu dipelihara sebagai kekayaan budaya nasional tanpa mewajibkan penggunaannya sebagai bahasa utama di sekolah."
+            },
+            {
+                id: "b4_4", bab: "bab4",
+                question: "Perhatikan faktor berikut:\n(1) Kurangnya minat generasi muda mempelajari budaya\n(2) Minimnya sosialisasi budaya kepada generasi muda\n(3) Mementaskan budaya nasional di kancah internasional\n(4) Mengajukan hak paten budaya nasional\nFaktor penyebab pudarnya budaya nasional ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "1 dan 3",
+                    "2 dan 3",
+                    "2 dan 4"
+                ],
+                answer: 0,
+                explanation: "Kurangnya minat generasi muda (1) dan minimnya sosialisasi pewarisan budaya (2) menjadi faktor utama memudarnya kelestarian budaya daerah/nasional."
+            },
+            {
+                id: "b4_5", bab: "bab4",
+                question: "Perhatikan pernyataan berikut:\n(1) Membeli alat musik tradisional untuk dijual kembali\n(2) Menulis penelitian seputar batik dan memublikasikannya\n(3) Menggelar olimpiade humaniora Nusantara\n(4) Menggeluti hobi fotografi\nUpaya melestarikan budaya nasional ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "1 dan 3",
+                    "2 dan 3",
+                    "2 dan 4"
+                ],
+                answer: 2,
+                explanation: "Melakukan kajian/penelitian tentang batik (2) dan menyelenggarakan olimpiade humaniora Nusantara (3) merupakan langkah nyata pemajuan dan pelestarian budaya."
+            },
+            {
+                id: "b4_6", bab: "bab4",
+                question: "Seni pertunjukan Gambang Semarangan adalah identitas budaya Semarang yang mencakup musik, vokal, tari, dan lawak, dan gencar disosialisasikan lewat pelatihan Pemda Semarang. Pernyataan yang TIDAK sesuai adalah Seni Gambang Semarangan...",
+                options: [
+                    "mulai memudar di tengah masyarakat",
+                    "digemari oleh generasi muda masa kini",
+                    "merupakan budaya masyarakat Semarang",
+                    "mencakup seni musik, vokal, tari, dan lawak"
+                ],
+                answer: 1,
+                explanation: "Gencarnya sosialisasi dan pelatihan oleh Pemda justru dilakukan karena minat generasi muda masih perlu ditingkatkan (belum otomatis digemari luas oleh generasi muda masa kini)."
+            },
+            {
+                id: "b4_7", bab: "bab4",
+                question: "Seni pertunjukan terbang gede asal Serang, Banten (sejak Sultan Ageng Tirtayasa abad ke-16 M) kini mengalami akomodasi budaya dengan seni marawis. Pernyataan yang sesuai adalah seni terbang gede...",
+                options: [
+                    "kurang berkembang pada masa Sultan Ageng Tirtayasa",
+                    "mengalahkan popularitas seni marawis di Banten",
+                    "terancam punah sebagai salah satu seni pertunjukan",
+                    "bertahan eksis dengan proses akomodasi budaya"
+                ],
+                answer: 3,
+                explanation: "Melalui akomodasi dan kolaborasi dengan seni marawis yang lebih akrab dengan generasi muda, seni terbang gede tetap bertahan eksis di masyarakat."
+            },
+            {
+                id: "b4_8", bab: "bab4",
+                question: "Perhatikan pernyataan berikut:\n(1) Mengembangkan nilai-nilai luhur budaya bangsa\n(2) Melakukan adaptasi budaya asing\n(3) Memperteguh jati diri bangsa\n(4) Memperkaya devisa negara\nTujuan pemajuan budaya nasional ditunjukkan nomor...",
+                options: [
+                    "1 dan 2",
+                    "1 dan 3",
+                    "2 dan 3",
+                    "2 dan 4"
+                ],
+                answer: 1,
+                explanation: "Sesuai UU Pemajuan Kebudayaan, pemajuan kebudayaan nasional bertujuan mengembangkan nilai-nilai luhur budaya bangsa (1) dan memperteguh jati diri bangsa (3)."
+            },
+            {
+                id: "b4_9", bab: "bab4",
+                question: "Perhatikan contoh berikut:\n(1) tradisi lisan\n(2) manuskrip\n(3) fotografi\n(4) permainan tradisional\nYang mencerminkan objek pelestarian/pemajuan budaya nasional ditunjukkan nomor...",
+                options: [
+                    "1, 2, dan 3",
+                    "1, 2, dan 4",
+                    "1, 3, dan 4",
+                    "2, 3, dan 4"
+                ],
+                answer: 1,
+                explanation: "Objek Pemajuan Kebudayaan mencakup tradisi lisan (1), manuskrip (2), adat istiadat, ritus, pengetahuan tradisional, teknologi tradisional, seni, bahasa, permainan rakyat/tradisional (4), dan olahraga tradisional."
+            },
+            {
+                id: "b4_10", bab: "bab4",
+                question: "Setiap bangsa memiliki karakteristik budaya masing-masing karena nilai-nilai yang mendasarinya. Pernyataan yang sesuai adalah...",
+                options: [
+                    "budaya nasional memiliki persamaan dan perbedaan dengan budaya bangsa lain",
+                    "gaya berpakaian dan berbahasa bukan bagian budaya",
+                    "budaya nasional menjadi identitas dan jati diri yang terdapat pada suatu bangsa",
+                    "budaya nasional dapat tersisih oleh budaya bangsa lain"
+                ],
+                answer: 2,
+                explanation: "Budaya nasional berfungsi sebagai identitas khas dan jati diri bangsa Indonesia yang membedakannya dengan bangsa-bangsa lain di dunia."
+            },
+
+            // --- BAB 5: MERAWAT KEUTUHAN BANGSA DAN NEGARAKU (10 SOAL) ---
+            {
+                id: "b5_1", bab: "bab5",
+                question: "Makna penting amanat Presiden Sukarno pada peresmian Lemhannas tanggal 20 Mei 1965 agar bangsa mengenali diri, negara, pulau, dan tanah air adalah...",
+                options: [
+                    "menunjukkan sikap menghargai dan mencintai Indonesia sebagai tanah air",
+                    "memiliki semangat membangun keluarga dan masyarakat",
+                    "menjaga keutuhan negara dan mewujudkan kesejahteraan bangsa",
+                    "menyusun strategi pertahanan yang sesuai dengan kondisi geografis negara"
+                ],
+                answer: 3,
+                explanation: "Amanat Presiden Sukarno pada peresmian Lemhannas menegaskan pentingnya memahami geopolitik dan kondisi geografis negara kepulauan Indonesia guna menyusun strategi pertahanan nasional yang tepat."
+            },
+            {
+                id: "b5_2", bab: "bab5",
+                question: "Perhatikan tabel kata dan arti berikut:\n(1) Wawas = Pandangan\n(2) Nesos = Semenanjung\n(3) In dan terra = Pulau\n(4) Antara = Laut\n(5) Inter = Di dalam\nAsal istilah wawasan Nusantara yang tepat ditunjukkan nomor...",
+                options: [
+                    "(1), (2), dan (3)",
+                    "(1), (2), dan (4)",
+                    "(2), (3), dan (5)",
+                    "(2), (4), dan (5)"
+                ],
+                answer: 1,
+                explanation: "Dalam kajian etimologi buku PPKn Kelas VIII, istilah Wawasan Nusantara merujuk pada kata 'wawas' (pandangan), 'nesos' (semenanjung/pulau), dan 'antara' (laut/seberang)."
+            },
+            {
+                id: "b5_3", bab: "bab5",
+                question: "Kesatuan wilayah dalam konsep pulau-pulau yang tersebar di Indonesia memiliki maksud...",
+                options: [
+                    "satu kesatuan wilayah yang dihubungkan oleh lautan",
+                    "wilayah yang terpisah antara satu sama lain",
+                    "berpengaruh dalam pembangunan dan pertahanan negara",
+                    "hanya dilihat dari sudut pandang kepentingan masing-masing wilayah"
+                ],
+                answer: 0,
+                explanation: "Konsep negara kepulauan berciri Nusantara memandang pulau-pulau Indonesia sebagai satu kesatuan wilayah utuh yang dihubungkan (bukan dipisahkan) oleh lautan."
+            },
+            {
+                id: "b5_4", bab: "bab5",
+                question: "Perhatikan pernyataan berikut:\n(1) Pernyataan kemerdekaan bangsa Indonesia\n(2) Penghayatan dan hakikat martabat bangsa\n(3) Kebulatan tekad untuk mencapai tujuan nasional\n(4) Mempertahankan dan memperjuangkan kepentingan nasional\n(5) Bangsa Indonesia adalah bangsa yang religius\nPesan pokok yang tertuang dalam Pembukaan UUD NRI Tahun 1945 sebagai landasan Wawasan Nusantara ditunjukkan nomor...",
+                options: [
+                    "(1), (2), dan (3)",
+                    "(2), (3), dan (4)",
+                    "(2), (4), dan (5)",
+                    "(3), (4), dan (5)"
+                ],
+                answer: 1,
+                explanation: "Pembukaan UUD NRI Tahun 1945 memuat penghayatan martabat bangsa (2), kebulatan tekad mencapai tujuan nasional (3), serta komitmen mempertahankan dan memperjuangkan kepentingan nasional (4)."
+            },
+            {
+                id: "b5_5", bab: "bab5",
+                question: "Yang berhubungan dengan dimensi kehidupan masyarakat dalam Wawasan Nusantara adalah...",
+                options: [
+                    "hubungan masyarakat yang harmonis dalam keanekaragaman",
+                    "wilayah Indonesia yang tersebar di antara lautan sebagai karunia Tuhan YME",
+                    "sikap toleransi, persahabatan, gemar menolong orang lain, serta sikap kerja sama",
+                    "kondisi geografis, sosial budaya, dan kesejahteraan sebagai acuan perumusan"
+                ],
+                answer: 2,
+                explanation: "Dimensi kehidupan bermasyarakat dalam Wawasan Nusantara diwujudkan melalui sikap toleransi, persahabatan, gemar menolong sesama, dan semangat kerja sama dalam keberagaman."
+            },
+            {
+                id: "b5_6", bab: "bab5",
+                question: "Apabila Indonesia tidak memiliki Deklarasi Djuanda (13 Desember 1957), yang akan terjadi adalah...",
+                options: [
+                    "hanya penduduk asli Indonesia dapat memasuki wilayah tersebut",
+                    "siapa pun bebas masuk wilayah meski mengancam kedaulatan negara",
+                    "negara Indonesia kehilangan kedaulatan atas wilayah perairannya",
+                    "keamanan dan kedaulatan negara di perairan tidak terpengaruh"
+                ],
+                answer: 1,
+                explanation: "Tanpa Deklarasi Djuanda (yang menggantikan Ordonansi 1939), laut di antara pulau-pulau Indonesia berstatus laut bebas sehingga kapal asing bebas keluar masuk dan berpotensi mengancam kedaulatan NKRI."
+            },
+            {
+                id: "b5_7", bab: "bab5",
+                question: "Perhatikan pernyataan berikut:\n(1) Wilayah Nusantara modal milik bersama\n(2) Kedaulatan wilayah nasional merupakan satu kesatuan wilayah\n(3) Pancasila adalah satu-satunya ideologi, falsafah bangsa dan negara\n(4) Ancaman terhadap satu daerah merupakan ancaman seluruh bangsa\nWawasan Nusantara sebagai satu kesatuan politik ditunjukkan nomor...",
+                options: [
+                    "(1) dan (2)",
+                    "(1) dan (3)",
+                    "(2) dan (3)",
+                    "(2) dan (4)"
+                ],
+                answer: 2,
+                explanation: "Perwujudan Kepulauan Nusantara sebagai satu kesatuan politik menegaskan bahwa kedaulatan wilayah nasional adalah satu kesatuan (2) dan Pancasila adalah satu-satunya falsafah serta ideologi bangsa dan negara (3)."
+            },
+            {
+                id: "b5_8", bab: "bab5",
+                question: "Perilaku yang memperlihatkan tantangan internal kurang bijak menyikapi pesatnya perkembangan teknologi informasi dan komunikasi adalah...",
+                options: [
+                    "memanfaatkan informasi internet sebagai sumber belajar",
+                    "memodifikasi karya seni di internet untuk tugas sekolah",
+                    "menggunakan internet untuk promosi keunggulan daerahnya",
+                    "menggunakan internet untuk bermain gim berbayar"
+                ],
+                answer: 3,
+                explanation: "Penggunaan internet secara konsumtif seperti bermain gim berbayar secara berlebihan merupakan tantangan internal kurang bijak dalam pemanfaatan teknologi informasi."
+            },
+            {
+                id: "b5_9", bab: "bab5",
+                question: "Salah satu perilaku menjaga, merawat, dan melindungi keutuhan NKRI adalah...",
+                options: [
+                    "saling menghormati dan menolak penyebaran kebencian",
+                    "mematuhi peraturan dan norma yang berlaku",
+                    "menolak ajakan mengganti dasar negara",
+                    "menolak ajakan untuk memisahkan diri dari NKRI"
+                ],
+                answer: 3,
+                explanation: "Menolak tegas gerakan atau ajakan separatisme untuk memisahkan diri dari NKRI merupakan wujud langsung menjaga dan melindungi keutuhan wilayah negara."
+            },
+            {
+                id: "b5_10", bab: "bab5",
+                question: "Perilaku di sekolah yang sesuai dengan jaminan kebebasan berpendapat yang beretika menurut konstitusi adalah...",
+                options: [
+                    "menyebarluaskan pendapat lewat media sosial agar viral",
+                    "mengajak semua peserta didik mengadakan aksi demonstrasi",
+                    "mengomunikasikan kepada wali kelas, guru BK, pembina OSIS, atau kepala sekolah",
+                    "menghubungi media massa untuk melaporkan keluhan"
+                ],
+                answer: 2,
+                explanation: "Menyampaikan aspirasi atau pendapat secara santun, tertib, dan melalui saluran resmi sekolah (wali kelas, guru BK, pembina OSIS, atau kepala sekolah) mencerminkan kebebasan berpendapat yang bertanggung jawab."
+            }
+        ];
+
+        // =====================================================================
+        // C. BANK SOAL URAIAN / STUDI KASUS (10 SOAL = 2 SOAL PER BAB)
+        // =====================================================================
+        const ESSAY_QUESTIONS = [
+            {
+                id: "u1", bab: "Bab 1: Pancasila dalam Kehidupan Bangsaku",
+                question: "Jelaskan perbedaan makna Pancasila sebagai Dasar Negara, Pandangan Hidup Bangsa, dan Ideologi Negara dalam kehidupan berbangsa dan bernegara!",
+                rubric: [
+                    "Dasar Negara (filosofische grondslag): Landasan penyelenggaraan negara dan sumber dari segala sumber hukum dari tingkat pusat hingga daerah terkecil.",
+                    "Pandangan Hidup Bangsa (way of life): Kristalisasi pengalaman sejarah bangsa yang menjadi pedoman etika, tata nilai, dan perilaku sehari-hari warga negara.",
+                    "Ideologi Negara: Sistem gagasan dan panduan cita-cita bersama untuk mengarahkan tercapainya tujuan nasional Indonesia yang merdeka, bersatu, berdaulat, adil, dan makmur."
+                ]
+            },
+            {
+                id: "u2", bab: "Bab 1: Pancasila dalam Kehidupan Bangsaku",
+                question: "Berikan tiga contoh nyata pengamalan nilai-nilai sila kedua dan sila kelima Pancasila di lingkungan sekolah maupun masyarakat!",
+                rubric: [
+                    "Sila kedua: Memperlakukan semua teman sesuai harkat dan martabat manusia; tidak melakukan perundungan (bullying) atau pengucilan.",
+                    "Sila kelima: Bersikap adil dalam pembagian tugas kelompok/piket, menghargai hasil karya teman, dan tidak bersikap boros."
+                ]
+            },
+            {
+                id: "u3", bab: "Bab 2: Pedoman Negaraku",
+                question: "Mengapa UUD NRI Tahun 1945 mengalami empat kali proses amendemen pada tahun 1999–2002, serta nilai keteladanan apa yang dapat diambil dari para tokoh perumus UUD 1945?",
+                rubric: [
+                    "Amendemen dilakukan karena UUD NRI Tahun 1945 bersifat supel dan luwes mengikuti perkembangan zaman serta menyempurnakan sistem demokrasi, pembagian kekuasaan, dan jaminan HAM.",
+                    "Keteladanan tokoh perumus: Patriotisme, nasionalisme, mengutamakan persatuan dan kesatuan di atas kepentingan pribadi/golongan, serta bermusyawarah dengan lapang dada."
+                ]
+            },
+            {
+                id: "u4", bab: "Bab 2: Pedoman Negaraku",
+                question: "Jelaskan perbedaan pengertian antara Konstitusi dan Undang-Undang Dasar (UUD), serta berikan contoh pelaksanaan Pasal 27 UUD NRI Tahun 1945 oleh pelajar!",
+                rubric: [
+                    "Konstitusi memiliki makna lebih luas daripada UUD karena mencakup hukum dasar tertulis (UUD) maupun hukum dasar tidak tertulis (konvensi ketatanegaraan).",
+                    "Contoh pelaksanaan Pasal 27 oleh pelajar: Menaati hukum dan tata tertib sekolah, membayar pajak melalui orang tua tepat waktu, serta belajar giat sebagai wujud bela negara."
+                ]
+            },
+            {
+                id: "u5", bab: "Bab 3: Peraturan di Negaraku",
+                question: "Sebutkan secara berurutan tata urutan peraturan perundang-undangan di Indonesia berdasarkan UU Nomor 12 Tahun 2011 dan jelaskan tahapan penyusunan Peraturan Daerah (Perda)!",
+                rubric: [
+                    "Tata urutan: (1) UUD NRI Tahun 1945, (2) Tap MPR, (3) UU/Perppu, (4) Peraturan Pemerintah (PP), (5) Peraturan Presiden (Perpres), (6) Perda Provinsi, (7) Perda Kabupaten/Kota.",
+                    "Tahapan Perda: Perencanaan dan penyusunan, pembahasan bersama DPRD dan Kepala Daerah, pengesahan dan pengundangan, serta penyebarluasan."
+                ]
+            },
+            {
+                id: "u6", bab: "Bab 3: Peraturan di Negaraku",
+                question: "Dalam kondisi apa Presiden dapat menerbitkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu), dan apa makna asas 'kejelasan rumusan' dalam pembentukan peraturan?",
+                rubric: [
+                    "Presiden menerbitkan Perppu dalam hal ihwal kegentingan yang memaksa (keadaan darurat yang membutuhkan payung hukum cepat).",
+                    "Asas kejelasan rumusan berarti setiap peraturan wajib memenuhi persyaratan teknis penyusunan, sistematika, pemilihan kata/istilah, serta bahasa hukum yang jelas dan tidak multitafsir."
+                ]
+            },
+            {
+                id: "u7", bab: "Bab 4: Melestarikan Budaya Bangsaku",
+                question: "Jelaskan maksud bahwa kesenian tradisional seperti Tari Saman merupakan refleksi nilai luhur masyarakat, dan berikan dua contoh kearifan lokal pengelolaan alam di Indonesia!",
+                rubric: [
+                    "Tari Saman tidak hanya menampilkan gerak tari semata, tetapi mencerminkan nilai kebersamaan, kekompakan, kedisiplinan, dan religiusitas masyarakat Aceh.",
+                    "Contoh kearifan lokal: Tradisi nataki di Kalimantan dalam menjaga kelestarian alam, leuit (lumbung padi) masyarakat Sunda, atau tradisi Sasi di Maluku/Papua."
+                ]
+            },
+            {
+                id: "u8", bab: "Bab 4: Melestarikan Budaya Bangsaku",
+                question: "Analisislah dua faktor penyebab memudarnya budaya daerah di kalangan generasi muda serta rumuskan dua upaya konkret untuk melestarikannya!",
+                rubric: [
+                    "Faktor penyebab pudar: Kurangnya minat generasi muda mempelajari budaya daerah dan minimnya sosialisasi atau pewarisan budaya kepada generasi muda.",
+                    "Upaya pelestarian: Melakukan penelitian dan publikasi tentang warisan budaya (seperti batik), menyelenggarakan festival/olimpiade budaya Nusantara, serta akomodasi kreatif."
+                ]
+            },
+            {
+                id: "u9", bab: "Bab 5: Merawat Keutuhan Bangsa dan Negaraku",
+                question: "Jelaskan arti penting Deklarasi Djuanda 13 Desember 1957 bagi keutuhan wilayah Indonesia dan apa dampaknya jika deklarasi tersebut tidak pernah dicetuskan!",
+                rubric: [
+                    "Deklarasi Djuanda menegaskan bahwa laut di antara dan di sekitar pulau-pulau Indonesia merupakan penghubung dan satu kesatuan wilayah utuh NKRI.",
+                    "Jika tidak ada Deklarasi Djuanda, laut antar-pulau tetap menjadi perairan bebas sehingga siapa pun/kapal asing bebas masuk dan mengancam kedaulatan negara."
+                ]
+            },
+            {
+                id: "u10", bab: "Bab 5: Merawat Keutuhan Bangsa dan Negaraku",
+                question: "Bagaimana cara peserta didik menyalurkan kebebasan berpendapat secara beretika di sekolah serta menghadapi tantangan penyalahgunaan teknologi informasi?",
+                rubric: [
+                    "Menyalurkan aspirasi melalui jalur resmi dan santun di sekolah seperti berdiskusi dengan wali kelas, guru BK, pembina OSIS, atau kepala sekolah.",
+                    "Bijak berteknologi dengan menyaring hoaks/ujaran kebencian, tidak kecanduan gim berbayar, serta memanfaatkan internet untuk belajar dan mempromosikan budaya daerah."
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // D. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+        // =====================================================================
+        let activeTab = "beranda";
+        let mixedSelectedCount = 25;
+        let examState = null;
+        let timerInterval = null;
+        let filterClass = "all";
+        let filterBab = "all";
+        let filterMode = "all";
+        let teacherFilterBab = "all";
+
+        function getSettings() {
+            const defaults = { kkm: 85, durationBab: 30, durationMixed: 45, maxViolations: 3 };
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                return raw ? Object.assign({}, defaults, JSON.parse(raw)) : defaults;
+            } catch (e) {
+                return defaults;
+            }
+        }
+
+        function saveSettings(newSettings) {
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(newSettings));
+            updateHeaderKKMBadge();
+        }
+
+        function updateHeaderKKMBadge() {
+            const badge = document.getElementById("header-kkm-badge");
+            if (badge) {
+                badge.textContent = "KKM: " + getSettings().kkm + " | Kelas 8A – 8I";
+            }
+        }
+
+        function getCustomQuestions() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_Q);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomQuestions(list) {
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_Q, JSON.stringify(list));
+        }
+
+        function getAllMCQuestions() {
+            return DEFAULT_MC_QUESTIONS.concat(getCustomQuestions());
+        }
+
+        function getHistory() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveHistory(list) {
+            localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+        }
+
+        // =====================================================================
+        // E. UTILITAS UI, AUDIO BEEP PENGAWAS & MODAL KONFIRMASI
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById("toast-box");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(el._timer);
+            el._timer = setTimeout(function () {
+                el.classList.remove("show");
+            }, 3400);
+        }
+
+        function playWarningBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(760, ctx.currentTime);
+                osc.frequency.setValueAtTime(520, ctx.currentTime + 0.16);
+                gain.gain.setValueAtTime(0.28, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.36);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.38);
+            } catch (e) {}
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-message").textContent = message;
+            const yesBtn = document.getElementById("confirm-yes-btn");
+            yesBtn.onclick = function () {
+                closeConfirmModal();
+                onConfirm();
+            };
+            document.getElementById("confirm-modal").classList.add("open");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirm-modal").classList.remove("open");
+        }
+
+        // =====================================================================
+        // F. SISTEM PENGAWAS UJIAN ANTI-CURANG 3 LAPIS (FULLSCREEN, TAB, SPLIT-SCREEN)
+        // =====================================================================
+        function isProctorActive() {
+            return Boolean(
+                examState &&
+                !examState.finished &&
+                examState.mode === "ulangan" &&
+                examState.maxViolations > 0
+            );
+        }
+
+        function enterFullscreenSafe() {
+            try {
+                const elem = document.documentElement;
+                if (!document.fullscreenElement && elem.requestFullscreen) {
+                    elem.requestFullscreen().catch(function () {});
+                }
+            } catch (e) {}
+        }
+
+        function exitFullscreenSafe() {
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(function () {});
+                }
+            } catch (e) {}
+        }
+
+        function triggerProctorViolation(reasonText) {
+            if (!isProctorActive()) return;
+
+            // Debounce 450ms agar 1 insiden keluar tidak terhitung ganda
+            const nowMs = Date.now();
+            if (examState.warningOpen || (nowMs - (examState.lastViolationTs || 0) < 450)) {
+                return;
+            }
+            examState.lastViolationTs = nowMs;
+
+            examState.violations++;
+            const nowStr = new Date().toLocaleTimeString("id-ID", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+            examState.violationLogs.push({
+                no: examState.violations,
+                time: nowStr,
+                reason: reasonText
+            });
+
+            playWarningBeep();
+
+            // Jika pelanggaran mencapai batas maksimal -> Auto-Submit
+            if (examState.violations >= examState.maxViolations) {
+                examState.autoSubmittedByViolation = true;
+                document.getElementById("proctor-overlay").classList.remove("open");
+                showToast("Melebihi batas pelanggaran (" + examState.violations + "/" + examState.maxViolations + ")! Ujian dikumpulkan otomatis.");
+                finalizeExam();
+                return;
+            }
+
+            examState.warningOpen = true;
+            const remaining = examState.maxViolations - examState.violations;
+            document.getElementById("proctor-alert-title").textContent =
+                "PERINGATAN PELANGGARAN " + examState.violations + " / " + examState.maxViolations + "!";
+            document.getElementById("proctor-alert-desc").textContent =
+                "Dilarang membuka tab lain, beralih ke aplikasi lain, menggunakan jendela mengambang / split-screen, atau keluar dari layar penuh! Sisa kesempatan: " +
+                remaining + " kali lagi sebelum ujian dikumpulkan otomatis.";
+            document.getElementById("proctor-alert-reason").textContent =
+                "Terdeteksi pukul " + nowStr + ": " + reasonText;
+
+            document.getElementById("proctor-overlay").classList.add("open");
+            updateProctorBadgeUI();
+        }
+
+        function acknowledgeProctorWarning() {
+            if (!examState) return;
+            examState.warningOpen = false;
+            document.getElementById("proctor-overlay").classList.remove("open");
+            enterFullscreenSafe();
+
+            // Perbarui patokan ukuran layar setelah kembali layar penuh
+            setTimeout(function () {
+                if (examState && !examState.finished) {
+                    examState.initialWidth = window.innerWidth;
+                    examState.initialHeight = window.innerHeight;
+                }
+            }, 350);
+
+            renderCurrentView();
+        }
+
+        function updateProctorBadgeUI() {
+            const badgeEl = document.getElementById("proctor-status-badge");
+            if (!badgeEl || !examState) return;
+            badgeEl.textContent = "Pengawas Aktif • Pelanggaran: " + examState.violations + "/" + examState.maxViolations;
+            if (examState.violations > 0) {
+                badgeEl.className = "badge badge-proctor-alert";
+            }
+        }
+
+        // Lapis 1: Deteksi keluar dari Layar Penuh (Fullscreen)
+        document.addEventListener("fullscreenchange", function () {
+            if (!isProctorActive()) return;
+            if (!document.fullscreenElement) {
+                triggerProctorViolation("Keluar dari mode Layar Penuh (Fullscreen)");
+            } else {
+                examState.initialWidth = window.innerWidth;
+                examState.initialHeight = window.innerHeight;
+            }
+        });
+
+        // Lapis 2A: Deteksi pindah tab / minimize browser (visibilitychange)
+        document.addEventListener("visibilitychange", function () {
+            if (!isProctorActive()) return;
+            if (document.hidden) {
+                triggerProctorViolation("Membuka tab lain atau berpindah ke aplikasi lain");
+            }
+        });
+
+        // Lapis 2B: Deteksi kehilangan fokus jendela / menyentuh jendela mengambang (window.blur)
+        window.addEventListener("blur", function () {
+            if (!isProctorActive()) return;
+            setTimeout(function () {
+                if (isProctorActive() && !document.hasFocus()) {
+                    triggerProctorViolation("Fokus keluar dari jendela ujian (beralih aplikasi / menyentuh jendela mengambang)");
+                }
+            }, 120);
+        });
+
+        // Lapis 3: Deteksi layar menyusut (Split Screen / Floating Window mengecilkan viewport > 18%)
+        let resizeCheckTimer = null;
+        window.addEventListener("resize", function () {
+            if (!isProctorActive()) return;
+            clearTimeout(resizeCheckTimer);
+            resizeCheckTimer = setTimeout(function () {
+                if (!isProctorActive()) return;
+                const initW = examState.initialWidth || window.innerWidth;
+                const initH = examState.initialHeight || window.innerHeight;
+                const widthRatio = window.innerWidth / initW;
+                const heightRatio = window.innerHeight / initH;
+
+                if (widthRatio < 0.82 || heightRatio < 0.82) {
+                    triggerProctorViolation("Ukuran layar menyusut terdeteksi (Split-Screen atau Jendela Mengambang)");
+                }
+            }, 250);
+        });
+
+        // Blokir klik kanan saat Mode Ulangan Harian aktif
+        document.addEventListener("contextmenu", function (e) {
+            if (isProctorActive()) {
+                e.preventDefault();
+                showToast("Klik kanan dinonaktifkan selama Ulangan Harian berlangsung.");
+            }
+        });
+
+        // Blokir copy / cut / paste
+        ["copy", "cut", "paste"].forEach(function (evtName) {
+            document.addEventListener(evtName, function (e) {
+                if (isProctorActive()) {
+                    e.preventDefault();
+                    showToast("Fitur salin/tempel dinonaktifkan selama Ulangan Harian.");
+                }
+            });
+        });
+
+        // Blokir pintasan keyboard (Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+P, F12, Ctrl+Shift+I)
+        document.addEventListener("keydown", function (e) {
+            if (!isProctorActive()) return;
+            const key = (e.key || "").toLowerCase();
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+                (e.ctrlKey && (key === "c" || key === "u" || key === "s" || key === "p" || key === "a" || key === "v"))
+            ) {
+                e.preventDefault();
+                showToast("Pintasan keyboard dinonaktifkan oleh Sistem Pengawas Ujian.");
+            }
+        });
+
+        // =====================================================================
+        // G. NAVIGASI TAB UTAMA
+        // =====================================================================
+        function switchTab(tabName) {
+            if (examState && !examState.finished) {
+                openConfirmModal(
+                    "Keluar dari Sesi Ujian?",
+                    "Sesi Quiz / Ulangan Harian masih berlangsung. Progres yang belum dikumpulkan akan hilang. Lanjutkan keluar?",
+                    function () {
+                        stopExamSession();
+                        activeTab = tabName;
+                        renderCurrentView();
+                    }
+                );
+                return;
+            }
+            activeTab = tabName;
+            renderCurrentView();
+        }
+
+        function stopExamSession() {
+            clearInterval(timerInterval);
+            examState = null;
+            document.body.classList.remove("exam-locked");
+            document.getElementById("proctor-overlay").classList.remove("open");
+            exitFullscreenSafe();
+        }
+
+        function updateNavButtonsUI() {
+            const buttons = document.querySelectorAll(".nav-btn");
+            buttons.forEach(function (btn) {
+                if (btn.getAttribute("data-tab") === activeTab && (!examState || examState.finished)) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+        }
+
+        function renderCurrentView() {
+            updateHeaderKKMBadge();
+            updateNavButtonsUI();
+
+            if (examState) {
+                if (examState.finished) {
+                    renderResultView();
+                } else {
+                    renderActiveExamView();
+                }
+                return;
+            }
+
+            if (activeTab === "beranda") {
+                renderBerandaView();
+            } else if (activeTab === "uraian") {
+                renderUraianView();
+            } else if (activeTab === "riwayat") {
+                renderRiwayatView();
+            } else if (activeTab === "guru") {
+                renderGuruView();
+            }
+        }
+
+        // =====================================================================
+        // H. HALAMAN BERANDA & PILIH BAB (5 BAB + UJIAN CAMPURAN STS/SAS)
+        // =====================================================================
+        function setMixedCount(count, el) {
+            mixedSelectedCount = count;
+            const pills = el.parentElement.querySelectorAll(".mixed-radio-pill");
+            pills.forEach(function (p) { p.classList.remove("active"); });
+            el.classList.add("active");
+        }
+
+        function renderBerandaView() {
+            const allQ = getAllMCQuestions();
+            const settings = getSettings();
+
+            let cardsHtml = "";
+            CHAPTERS.forEach(function (chap) {
+                const count = chap.isMixed
+                    ? allQ.length
+                    : allQ.filter(function (q) { return q.bab === chap.id; }).length;
+
+                let mixedBoxHtml = "";
+                if (chap.isMixed) {
+                    mixedBoxHtml = `
+                        <div class="mixed-selector-box">
+                            <div style="font-size: 11.5px; font-weight: 800; color: var(--gold-700);">Pilih Paket Jumlah Soal Ujian Campuran:</div>
+                            <div class="mixed-radio-row">
+                                <div class="mixed-radio-pill ${mixedSelectedCount === 15 ? "active" : ""}" onclick="setMixedCount(15, this)">15 Soal</div>
+                                <div class="mixed-radio-pill ${mixedSelectedCount === 25 ? "active" : ""}" onclick="setMixedCount(25, this)">25 Soal</div>
+                                <div class="mixed-radio-pill ${mixedSelectedCount === 50 ? "active" : ""}" onclick="setMixedCount(50, this)">50 Soal</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                cardsHtml += `
+                    <article class="chapter-card ${chap.isMixed ? "mixed" : ""}">
+                        <div class="chapter-card-top">
+                            <span class="chapter-pill">${escapeHtml(chap.number)}</span>
+                            <span style="font-size: 11px; font-weight: 800; color: #fde047;">KKM ${settings.kkm}</span>
+                        </div>
+                        <div class="chapter-card-body">
+                            <h3 class="chapter-title">${escapeHtml(chap.title)}</h3>
+                            <p class="chapter-desc">${escapeHtml(chap.desc)}</p>
+                            ${mixedBoxHtml}
+                            <div class="chapter-footer">
+                                <span class="chapter-meta">${chap.isMixed ? "Bank: " + count + " Soal PG" : count + " Soal PG"}</span>
+                                <button type="button" class="btn ${chap.isMixed ? "btn-primary" : "btn-navy"}" onclick="openPrepModal('${chap.id}')">Mulai kerjakan</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+
+            document.getElementById("app-root").innerHTML = `
+                <div class="fade-in">
+                    <section class="hero-banner">
+                        <div>
+                            <span class="hero-badge">Kurikulum Merdeka &bull; Buku Kemendikbudristek 2023 (Tudi Setiawan dkk.)</span>
+                            <h1 class="hero-title">Evaluasi Pembelajaran Pendidikan Pancasila Kelas VIII</h1>
+                            <p class="hero-desc">
+                                Pilih Bab materi atau Ujian Campuran (STS/SAS) di bawah ini. Tersedia <strong>Mode Quiz (Latihan Mandiri)</strong> dengan pembahasan langsung serta <strong>Mode Ulangan Harian (Pengawas Aktif)</strong> yang dilengkapi timer dan Sistem Pengawas Anti-Curang 3 Lapis.
+                            </p>
+                        </div>
+                        <div class="hero-kkm-box">
+                            <div class="hero-kkm-label">Standar KKM</div>
+                            <div class="hero-kkm-val">${settings.kkm}</div>
+                            <div class="hero-kkm-sub">Kelas 8A – 8I</div>
+                        </div>
+                    </section>
+
+                    <div class="section-heading">
+                        <span>Daftar Materi Bab &amp; Simulasi Ujian (50 Soal Resmi)</span>
+                        <span style="font-size: 12px; font-weight: 600; color: var(--slate-500);">Total Bank Soal: ${allQ.length} Pilihan Ganda &amp; 10 Uraian</span>
+                    </div>
+
+                    <div class="chapters-grid">
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // I. MODAL IDENTITAS SISWA & PERSIAPAN UJIAN
+        // =====================================================================
+        function selectRadioCard(containerId, labelEl) {
+            const container = document.getElementById(containerId);
+            const cards = container.querySelectorAll(".radio-card");
+            cards.forEach(function (c) { c.classList.remove("selected"); });
+            labelEl.classList.add("selected");
+            const input = labelEl.querySelector("input");
+            if (input) input.checked = true;
+        }
+
+        function updateModeHint() {
+            const settings = getSettings();
+            const babId = document.getElementById("prep-bab-id").value;
+            const isMixed = babId === "campuran";
+            const dur = isMixed ? settings.durationMixed : settings.durationBab;
+            const modeInput = document.querySelector('input[name="exam-mode"]:checked');
+            const mode = modeInput ? modeInput.value : "quiz";
+            const hint = document.getElementById("mode-hint-text");
+
+            if (mode === "quiz") {
+                hint.innerHTML = "<strong>Mode Quiz (Latihan Mandiri):</strong> Tanpa penguncian layar. Jawaban langsung dikoreksi disertai pembahasan lengkap tiap nomor.";
+            } else {
+                hint.innerHTML = "<strong>Mode Ulangan Harian (Pengawas Aktif):</strong> Timer <strong>" + dur + " menit</strong> &amp; <strong>Pengawas Anti-Curang 3 Lapis</strong> (Layar Penuh, Anti-Pindah Tab/Aplikasi, Anti-Jendela Mengambang/Split-Screen). Maksimal <strong>" + settings.maxViolations + "x pelanggaran</strong> sebelum Auto-Submit.";
+            }
+        }
+
+        function openPrepModal(babId) {
+            const chap = CHAPTERS.find(function (c) { return c.id === babId; });
+            if (!chap) return;
+
+            document.getElementById("prep-bab-id").value = babId;
+            document.getElementById("prep-badge").textContent = chap.number;
+            document.getElementById("prep-modal-title").textContent = chap.title;
+
+            const mixedGroup = document.getElementById("mixed-count-group");
+            if (chap.isMixed) {
+                mixedGroup.style.display = "block";
+                const mixedCards = document.querySelectorAll("#mixed-count-cards .radio-card");
+                mixedCards.forEach(function (card) {
+                    const inp = card.querySelector("input");
+                    if (inp && Number(inp.value) === mixedSelectedCount) {
+                        card.classList.add("selected");
+                        inp.checked = true;
+                    } else {
+                        card.classList.remove("selected");
+                    }
+                });
+            } else {
+                mixedGroup.style.display = "none";
+            }
+
+            updateModeHint();
+            document.getElementById("prep-modal").classList.add("open");
+        }
+
+        function closePrepModal() {
+            document.getElementById("prep-modal").classList.remove("open");
+        }
+
+        // Acak pilihan jawaban sekaligus memperbarui indeks kunci jawaban
+        function shuffleQuestionOptions(questionObj) {
+            const indexed = questionObj.options.map(function (opt, idx) {
+                return { text: opt, isCorrect: idx === questionObj.answer };
+            });
+            const shuffled = shuffleArray(indexed);
+            const newAnswer = shuffled.findIndex(function (item) { return item.isCorrect; });
+            return Object.assign({}, questionObj, {
+                options: shuffled.map(function (item) { return item.text; }),
+                answer: newAnswer
+            });
+        }
+
+        function startExamFromModal(event) {
+            event.preventDefault();
+            const babId = document.getElementById("prep-bab-id").value;
+            const studentName = document.getElementById("student-name").value.trim();
+            const studentClass = document.getElementById("student-class").value;
+            const studentAbsen = document.getElementById("student-absen").value.trim();
+            const mode = document.querySelector('input[name="exam-mode"]:checked').value;
+            const doShuffle = document.getElementById("shuffle-questions").checked;
+
+            if (!studentName || !studentClass) {
+                showToast("Mohon isi Nama Lengkap Siswa dan pilih Kelas (8A–8I).");
+                return;
+            }
+
+            const allQ = getAllMCQuestions();
+            const settings = getSettings();
+            const chap = CHAPTERS.find(function (c) { return c.id === babId; });
+
+            let selectedQuestions = [];
+            if (babId === "campuran") {
+                const countInput = document.querySelector('input[name="mixed-count"]:checked');
+                const desiredCount = countInput ? Number(countInput.value) : 25;
+                mixedSelectedCount = desiredCount;
+
+                // Ambil proporsional per bab agar merata
+                const perBab = Math.floor(desiredCount / 5);
+                const babIds = ["bab1", "bab2", "bab3", "bab4", "bab5"];
+                babIds.forEach(function (bId) {
+                    const pool = shuffleArray(allQ.filter(function (q) { return q.bab === bId; }));
+                    selectedQuestions = selectedQuestions.concat(pool.slice(0, perBab));
+                });
+
+                // Lengkapi jika masih kurang
+                if (selectedQuestions.length < desiredCount) {
+                    const usedIds = new Set(selectedQuestions.map(function (q) { return q.id; }));
+                    const remainingPool = shuffleArray(allQ.filter(function (q) { return !usedIds.has(q.id); }));
+                    selectedQuestions = selectedQuestions.concat(remainingPool.slice(0, desiredCount - selectedQuestions.length));
+                }
+
+                if (doShuffle) {
+                    selectedQuestions = shuffleArray(selectedQuestions);
+                }
+            } else {
+                selectedQuestions = allQ.filter(function (q) { return q.bab === babId; });
+                if (doShuffle) {
+                    selectedQuestions = shuffleArray(selectedQuestions);
+                }
+            }
+
+            if (doShuffle) {
+                selectedQuestions = selectedQuestions.map(shuffleQuestionOptions);
+            }
+
+            if (selectedQuestions.length === 0) {
+                showToast("Belum ada soal tersedia pada Bab ini.");
+                return;
+            }
+
+            const durationMinutes = babId === "campuran" ? settings.durationMixed : settings.durationBab;
+
+            examState = {
+                studentName: studentName,
+                studentClass: studentClass,
+                studentAbsen: studentAbsen,
+                babId: babId,
+                babTitle: chap ? chap.number + " - " + chap.title : babId,
+                mode: mode,
+                questions: selectedQuestions,
+                answers: new Array(selectedQuestions.length).fill(null),
+                doubts: new Array(selectedQuestions.length).fill(false),
+                currentIndex: 0,
+                secondsLeft: durationMinutes * 60,
+                finished: false,
+                kkm: settings.kkm,
+                maxViolations: settings.maxViolations,
+                violations: 0,
+                violationLogs: [],
+                warningOpen: false,
+                lastViolationTs: 0,
+                autoSubmittedByViolation: false,
+                initialWidth: window.innerWidth,
+                initialHeight: window.innerHeight
+            };
+
+            closePrepModal();
+
+            if (mode === "ulangan") {
+                document.body.classList.add("exam-locked");
+                enterFullscreenSafe();
+                setTimeout(function () {
+                    if (examState && !examState.finished) {
+                        examState.initialWidth = window.innerWidth;
+                        examState.initialHeight = window.innerHeight;
+                    }
+                }, 350);
+                startExamTimer();
+            }
+
+            renderCurrentView();
+        }
+
+        function startExamTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(function () {
+                if (!examState || examState.finished) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                examState.secondsLeft--;
+                const timerEl = document.getElementById("exam-timer-display");
+                if (timerEl) {
+                    timerEl.textContent = formatTime(examState.secondsLeft);
+                    if (examState.secondsLeft <= 60) {
+                        timerEl.classList.add("danger");
+                    }
+                }
+                if (examState.secondsLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showToast("Waktu Ulangan Harian habis! Jawaban dikumpulkan otomatis.");
+                    finalizeExam();
+                }
+            }, 1000);
+        }
+
+        function formatTime(sec) {
+            const safe = Math.max(0, sec);
+            const m = Math.floor(safe / 60);
+            const s = safe % 60;
+            return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        }
+
+        // =====================================================================
+        // J. TAMPILAN PENGERJAAN SOAL AKTIF
+        // =====================================================================
+        function selectAnswerOption(optIndex) {
+            if (!examState || examState.finished) return;
+            const idx = examState.currentIndex;
+            // Pada Mode Quiz, jawaban langsung terkunci agar pembahasan muncul
+            if (examState.mode === "quiz" && examState.answers[idx] !== null) return;
+            examState.answers[idx] = optIndex;
+            renderActiveExamView();
+        }
+
+        function toggleDoubtCurrent() {
+            if (!examState || examState.finished) return;
+            const idx = examState.currentIndex;
+            examState.doubts[idx] = !examState.doubts[idx];
+            renderActiveExamView();
+        }
+
+        function jumpToQuestion(index) {
+            if (!examState || examState.finished) return;
+            examState.currentIndex = index;
+            renderActiveExamView();
+        }
+
+        function confirmSubmitExam() {
+            if (!examState) return;
+            const unanswered = examState.answers.filter(function (a) { return a === null; }).length;
+            const msg = unanswered > 0
+                ? "Masih ada " + unanswered + " soal yang belum dijawab. Apakah Anda yakin ingin mengumpulkan sekarang?"
+                : "Semua soal sudah dijawab. Apakah Anda yakin ingin menyelesaikan dan melihat nilai akhir?";
+            openConfirmModal("Kumpulkan Jawaban", msg, function () {
+                finalizeExam();
+            });
+        }
+
+        function finalizeExam() {
+            if (!examState || examState.finished) return;
+            clearInterval(timerInterval);
+            examState.finished = true;
+            examState.warningOpen = false;
+            document.body.classList.remove("exam-locked");
+            document.getElementById("proctor-overlay").classList.remove("open");
+            exitFullscreenSafe();
+
+            let correctCount = 0;
+            examState.questions.forEach(function (q, i) {
+                if (examState.answers[i] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            const total = examState.questions.length;
+            const score = Math.round((correctCount / total) * 100);
+            const passed = score >= examState.kkm;
+
+            examState.correctCount = correctCount;
+            examState.wrongCount = total - correctCount;
+            examState.score = score;
+            examState.passed = passed;
+
+            const history = getHistory();
+            history.unshift({
+                id: "rec_" + Date.now(),
+                date: new Date().toLocaleString("id-ID", {
+                    day: "2-digit", month: "short", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
+                }),
+                studentName: examState.studentName,
+                studentClass: examState.studentClass,
+                studentAbsen: examState.studentAbsen || "-",
+                babId: examState.babId,
+                babTitle: examState.babTitle,
+                mode: examState.mode === "quiz" ? "Quiz" : "Ulangan Harian",
+                correct: correctCount,
+                total: total,
+                score: score,
+                kkm: examState.kkm,
+                passed: passed,
+                violations: examState.mode === "ulangan" ? examState.violations : 0,
+                autoSubmitted: Boolean(examState.autoSubmittedByViolation)
+            });
+            saveHistory(history);
+
+            renderCurrentView();
+        }
+
+        function renderActiveExamView() {
+            const idx = examState.currentIndex;
+            const q = examState.questions[idx];
+            const total = examState.questions.length;
+            const userAns = examState.answers[idx];
+            const isQuiz = examState.mode === "quiz";
+            const letters = ["A", "B", "C", "D"];
+
+            const answeredCount = examState.answers.filter(function (a) { return a !== null; }).length;
+
+            let optionsHtml = "";
+            q.options.forEach(function (optText, optIdx) {
+                let extraClass = "";
+                if (isQuiz && userAns !== null) {
+                    if (optIdx === q.answer) {
+                        extraClass = "correct";
+                    } else if (optIdx === userAns) {
+                        extraClass = "wrong";
+                    }
+                } else if (userAns === optIdx) {
+                    extraClass = "selected";
+                }
+
+                optionsHtml += `
+                    <button type="button" class="option-btn ${extraClass}" onclick="selectAnswerOption(${optIdx})" ${isQuiz && userAns !== null ? "disabled" : ""}>
+                        <span class="option-letter">${letters[optIdx]}</span>
+                        <span style="padding-top: 2px;">${escapeHtml(optText)}</span>
+                    </button>
+                `;
+            });
+
+            let explanationHtml = "";
+            if (isQuiz && userAns !== null) {
+                const isRight = userAns === q.answer;
+                explanationHtml = `
+                    <div class="explanation-box ${isRight ? "" : "is-wrong"}">
+                        <div style="font-weight: 800; margin-bottom: 4px;">
+                            ${isRight ? "Jawaban Anda Benar!" : "Jawaban Kurang Tepat — Kunci Jawaban: " + letters[q.answer]}
+                        </div>
+                        <div>${escapeHtml(q.explanation)}</div>
+                    </div>
+                `;
+            }
+
+            let numButtonsHtml = "";
+            for (let i = 0; i < total; i++) {
+                let cls = "num-btn";
+                if (examState.doubts[i]) {
+                    cls += " doubt";
+                } else if (examState.answers[i] !== null) {
+                    cls += " answered";
+                }
+                if (i === idx) {
+                    cls += " current";
+                }
+                numButtonsHtml += `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+            }
+
+            const proctorBadgeHtml = !isQuiz
+                ? `<span id="proctor-status-badge" class="badge ${examState.violations > 0 ? "badge-proctor-alert" : "badge-proctor"}">Pengawas Aktif &bull; Pelanggaran: ${examState.violations}/${examState.maxViolations}</span>`
+                : "";
+
+            document.getElementById("app-root").innerHTML = `
+                <div class="fade-in">
+                    <div class="exam-header-bar">
+                        <div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+                                <span class="badge badge-navy">${escapeHtml(examState.babTitle)}</span>
+                                <span class="badge ${isQuiz ? "badge-emerald" : "badge-garuda"}">${isQuiz ? "Mode Quiz (Latihan Mandiri)" : "Mode Ulangan Harian"}</span>
+                                <span class="badge badge-gold">KKM: ${examState.kkm}</span>
+                                ${proctorBadgeHtml}
+                            </div>
+                            <div style="font-size: 13.5px; color: var(--slate-700);">
+                                Siswa: <strong>${escapeHtml(examState.studentName)}</strong> &bull; Kelas: <strong>${escapeHtml(examState.studentClass)}</strong>${examState.studentAbsen ? " &bull; No. Absen: <strong>" + escapeHtml(examState.studentAbsen) + "</strong>" : ""}
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            ${!isQuiz ? `<div id="exam-timer-display" class="timer-box ${examState.secondsLeft <= 60 ? "danger" : ""}">${formatTime(examState.secondsLeft)}</div>` : ""}
+                            <button type="button" class="btn btn-outline" onclick="switchTab('beranda')">Batal</button>
+                        </div>
+                    </div>
+
+                    <div class="exam-layout">
+                        <div class="question-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                <span style="font-size: 12.5px; font-weight: 800; color: var(--garuda-600); text-transform: uppercase;">Soal Nomor ${idx + 1} dari ${total}</span>
+                                <span style="font-size: 12px; color: var(--slate-500); font-weight: 600;">Terjawab: ${answeredCount}/${total}</span>
+                            </div>
+
+                            <div class="question-text" style="white-space: pre-line;">${escapeHtml(q.question)}</div>
+
+                            <div class="options-list">
+                                ${optionsHtml}
+                            </div>
+
+                            ${explanationHtml}
+
+                            <div class="question-nav-bar">
+                                <button type="button" class="btn btn-outline" onclick="jumpToQuestion(${idx - 1})" ${idx === 0 ? "disabled" : ""}>&larr; Sebelumnya</button>
+
+                                ${!isQuiz ? `
+                                    <button type="button" class="btn btn-warning ${examState.doubts[idx] ? "active" : ""}" onclick="toggleDoubtCurrent()">
+                                        ${examState.doubts[idx] ? "Ditandai Ragu-ragu" : "Tandai Ragu-ragu"}
+                                    </button>
+                                ` : ""}
+
+                                ${idx < total - 1
+                                    ? `<button type="button" class="btn btn-navy" onclick="jumpToQuestion(${idx + 1})">Selanjutnya &rarr;</button>`
+                                    : `<button type="button" class="btn btn-emerald" onclick="confirmSubmitExam()">Selesai &amp; Kumpulkan</button>`
+                                }
+                            </div>
+                        </div>
+
+                        <aside class="nav-grid-card">
+                            <div style="font-size: 13.5px; font-weight: 800; color: var(--navy-900);">Navigasi Nomor Soal</div>
+                            <div class="num-grid">
+                                ${numButtonsHtml}
+                            </div>
+                            <div style="font-size: 11px; color: var(--slate-500); display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                                <span>&#9632; Navy: Terjawab</span>
+                                <span style="color: var(--gold-700);">&#9632; Emas: Ragu-ragu</span>
+                            </div>
+                            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="confirmSubmitExam()">Kumpulkan Jawaban</button>
+                        </aside>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // K. TAMPILAN HASIL EVALUASI & REKAP KEJUJURAN
+        // =====================================================================
+        function renderResultView() {
+            const letters = ["A", "B", "C", "D"];
+            let reviewHtml = "";
+
+            examState.questions.forEach(function (q, i) {
+                const uAns = examState.answers[i];
+                const isCorrect = uAns === q.answer;
+                const uText = uAns !== null ? letters[uAns] + ". " + q.options[uAns] : "Tidak dijawab";
+                const cText = letters[q.answer] + ". " + q.options[q.answer];
+
+                reviewHtml += `
+                    <div style="padding: 14px; border: 1px solid ${isCorrect ? "#bbf7d0" : "#fecaca"}; background: ${isCorrect ? "#f0fdf4" : "#fef2f2"}; border-radius: 12px; margin-bottom: 12px;">
+                        <div style="font-size: 12px; font-weight: 800; color: ${isCorrect ? "var(--emerald-700)" : "var(--garuda-700)"}; margin-bottom: 4px;">
+                            Soal #${i + 1} &bull; ${isCorrect ? "BENAR" : "SALAH"}
+                        </div>
+                        <div style="font-size: 13.5px; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; white-space: pre-line;">${escapeHtml(q.question)}</div>
+                        <div style="font-size: 12.5px; color: var(--slate-700);">Jawaban Anda: <strong>${escapeHtml(uText)}</strong></div>
+                        ${!isCorrect ? `<div style="font-size: 12.5px; color: var(--emerald-700);">Kunci Jawaban: <strong>${escapeHtml(cText)}</strong></div>` : ""}
+                        <div style="font-size: 12px; color: var(--slate-600); margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(0,0,0,0.1);">
+                            <strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}
+                        </div>
+                    </div>
+                `;
+            });
+
+            let proctorReportHtml = "";
+            if (examState.mode === "ulangan") {
+                const isClean = examState.violations === 0;
+                let logItems = "";
+                if (examState.violationLogs.length > 0) {
+                    logItems = `<ul style="margin: 8px 0 0 18px; font-size: 12px; color: var(--garuda-800);">` +
+                        examState.violationLogs.map(function (v) {
+                            return `<li>Pelanggaran #${v.no} (Pukul ${escapeHtml(v.time)}): ${escapeHtml(v.reason)}</li>`;
+                        }).join("") +
+                        `</ul>`;
+                }
+
+                proctorReportHtml = `
+                    <div class="panel-card" style="border-left: 5px solid ${isClean ? "var(--emerald-600)" : "var(--garuda-600)"};">
+                        <div style="font-size: 14px; font-weight: 800; color: var(--navy-900); margin-bottom: 4px;">
+                            Laporan Pengawas Ujian Anti-Curang 3 Lapis
+                        </div>
+                        <div style="font-size: 13px; color: ${isClean ? "var(--emerald-700)" : "var(--garuda-700)"}; font-weight: 700;">
+                            Status Pengawas: ${isClean ? "Aman (0x Pelanggaran)" : "Tercatat " + examState.violations + "x Pelanggaran Layar" + (examState.autoSubmittedByViolation ? " (Auto-Submit)" : "")}
+                        </div>
+                        ${logItems}
+                    </div>
+                `;
+            }
+
+            document.getElementById("app-root").innerHTML = `
+                <div class="fade-in">
+                    <div class="score-banner ${examState.passed ? "pass" : "fail"}">
+                        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9;">
+                            ${examState.passed ? "SELAMAT! ANDA DINYATAKAN TUNTAS" : "BELUM MENCAPAI KKM — PERLU REMEDIAL"}
+                        </div>
+                        <div class="score-big">${examState.score}</div>
+                        <div style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">
+                            Status: ${examState.passed ? "TUNTAS (&ge; " + examState.kkm + ")" : "REMEDIAL (&lt; " + examState.kkm + ")"} &bull; Benar ${examState.correctCount} dari ${examState.questions.length} Soal
+                        </div>
+                        <div style="font-size: 12.5px; opacity: 0.92;">
+                            ${escapeHtml(examState.studentName)} &bull; Kelas ${escapeHtml(examState.studentClass)}${examState.studentAbsen ? " (Absen " + escapeHtml(examState.studentAbsen) + ")" : ""} &bull; ${escapeHtml(examState.babTitle)}
+                        </div>
+                    </div>
+
+                    ${proctorReportHtml}
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px;" class="no-print">
+                        <button type="button" class="btn btn-primary" onclick="retrySameExam()">Ulangi Materi Ini</button>
+                        <button type="button" class="btn btn-navy" onclick="stopExamSession(); switchTab('riwayat');">Lihat Rekap Nilai</button>
+                        <button type="button" class="btn btn-outline" onclick="stopExamSession(); switchTab('beranda');">Kembali ke Beranda</button>
+                    </div>
+
+                    <div class="panel-card">
+                        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy-900); margin-bottom: 14px;">Rincian Evaluasi &amp; Pembahasan Setiap Soal</h3>
+                        ${reviewHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function retrySameExam() {
+            const babId = examState.babId;
+            stopExamSession();
+            renderCurrentView();
+            openPrepModal(babId);
+        }
+
+        // =====================================================================
+        // L. TAB LATIHAN URAIAN (10 SOAL STUDI KASUS / ESAI)
+        // =====================================================================
+        function toggleEssayRubric(id) {
+            const box = document.getElementById("rubric_" + id);
+            const btn = document.getElementById("btn_rubric_" + id);
+            if (!box) return;
+            if (box.style.display === "none") {
+                box.style.display = "block";
+                btn.textContent = "Sembunyikan Kunci & Rubrik Jawaban";
+            } else {
+                box.style.display = "none";
+                btn.textContent = "Lihat Kunci & Rubrik Jawaban";
+            }
+        }
+
+        function renderUraianView() {
+            let itemsHtml = "";
+            ESSAY_QUESTIONS.forEach(function (item, index) {
+                const pointsHtml = item.rubric.map(function (pt) {
+                    return `<li style="margin-bottom: 4px;">${escapeHtml(pt)}</li>`;
+                }).join("");
+
+                itemsHtml += `
+                    <div class="panel-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span class="badge badge-navy">${escapeHtml(item.bab)}</span>
+                            <span style="font-size: 12px; font-weight: 700; color: var(--slate-500);">Uraian #${index + 1}</span>
+                        </div>
+                        <p style="font-size: 14.5px; font-weight: 700; color: var(--navy-900); margin-bottom: 12px;">${escapeHtml(item.question)}</p>
+                        <textarea class="form-control" rows="3" placeholder="Ketik jawaban uraian Anda di sini untuk latihan mandiri..."></textarea>
+                        <div style="margin-top: 10px;">
+                            <button type="button" id="btn_rubric_${item.id}" class="btn btn-outline" onclick="toggleEssayRubric('${item.id}')">Lihat Kunci &amp; Rubrik Jawaban</button>
+                        </div>
+                        <div id="rubric_${item.id}" style="display: none; margin-top: 12px; padding: 14px; background: var(--emerald-50); border: 1px solid #bbf7d0; border-radius: 10px; font-size: 13px; color: #14532d;">
+                            <div style="font-weight: 800; margin-bottom: 6px;">Poin Kunci Jawaban &amp; Rubrik Penilaian:</div>
+                            <ul style="padding-left: 18px;">${pointsHtml}</ul>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("app-root").innerHTML = `
+                <div class="fade-in">
+                    <div class="section-heading">
+                        <span>Latihan Soal Uraian / Studi Kasus (10 Soal Uji Kompetensi Bab 1–5)</span>
+                    </div>
+                    ${itemsHtml}
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // M. TAB RIWAYAT & REKAP NILAI (FILTER KELAS 8A–8I, LAPORAN KEJUJURAN, CSV)
+        // =====================================================================
+        function updateHistoryFilters() {
+            filterClass = document.getElementById("filter-class").value;
+            filterBab = document.getElementById("filter-bab").value;
+            filterMode = document.getElementById("filter-mode").value;
+            renderRiwayatView();
+        }
+
+        function confirmClearHistory() {
+            openConfirmModal(
+                "Hapus Semua Riwayat Nilai?",
+                "Seluruh data riwayat pengerjaan siswa akan dihapus permanen dari browser ini.",
+                function () {
+                    saveHistory([]);
+                    renderRiwayatView();
+                    showToast("Riwayat nilai berhasil dikosongkan.");
+                }
+            );
+        }
+
+        function exportHistoryCSV() {
+            const filtered = getFilteredHistory();
+            if (filtered.length === 0) {
+                showToast("Tidak ada data untuk diekspor ke CSV.");
+                return;
+            }
+
+            const headers = ["No", "Waktu", "Nama Siswa", "Kelas", "No Absen", "Materi Bab", "Mode", "Benar", "Total Soal", "Skor", "KKM", "Status KKM", "Jumlah Pelanggaran", "Keterangan Pengawas"];
+            const rows = filtered.map(function (r, idx) {
+                const viol = r.violations || 0;
+                const proctorNote = r.mode === "Quiz"
+                    ? "Mode Latihan"
+                    : (viol === 0 ? "Aman (0x Pelanggaran)" : "Tercatat " + viol + "x Pelanggaran" + (r.autoSubmitted ? " (Auto-Submit)" : ""));
+                return [
+                    idx + 1,
+                    r.date,
+                    r.studentName,
+                    r.studentClass,
+                    r.studentAbsen,
+                    r.babTitle,
+                    r.mode,
+                    r.correct,
+                    r.total,
+                    r.score,
+                    r.kkm,
+                    r.passed ? "TUNTAS (>= " + r.kkm + ")" : "REMEDIAL (< " + r.kkm + ")",
+                    viol,
+                    proctorNote
+                ].map(function (val) {
+                    return '"' + String(val).replace(/"/g, '""') + '"';
+                }).join(",");
+            });
+
+            const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Rekap_Nilai_PPKn_Kelas8_" + (filterClass === "all" ? "8A-8I" : filterClass) + ".csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("File CSV rekap nilai berhasil diunduh.");
+        }
+
+        function getFilteredHistory() {
+            return getHistory().filter(function (item) {
+                const matchClass = filterClass === "all" || item.studentClass === filterClass;
+                const matchBab = filterBab === "all" || item.babId === filterBab;
+                const matchMode = filterMode === "all" || item.mode === filterMode;
+                return matchClass && matchBab && matchMode;
+            });
+        }
+
+        function renderRiwayatView() {
+            const filtered = getFilteredHistory();
+            const totalItems = filtered.length;
+            const avgScore = totalItems > 0
+                ? (filtered.reduce(function (acc, item) { return acc + item.score; }, 0) / totalItems).toFixed(1)
+                : "0.0";
+            const passedCount = filtered.filter(function (item) { return item.passed; }).length;
+            const passRate = totalItems > 0 ? Math.round((passedCount / totalItems) * 100) : 0;
+            const cleanProctorCount = filtered.filter(function (item) { return (item.violations || 0) === 0; }).length;
+            const cleanRate = totalItems > 0 ? Math.round((cleanProctorCount / totalItems) * 100) : 100;
+
+            let classOptionsHtml = `<option value="all" ${filterClass === "all" ? "selected" : ""}>Semua Kelas (8A–8I)</option>`;
+            CLASS_LIST.forEach(function (cls) {
+                classOptionsHtml += `<option value="${cls}" ${filterClass === cls ? "selected" : ""}>Kelas ${cls}</option>`;
+            });
+
+            let babOptionsHtml = `<option value="all" ${filterBab === "all" ? "selected" : ""}>Semua Bab / Materi</option>`;
+            CHAPTERS.forEach(function (c) {
+                babOptionsHtml += `<option value="${c.id}" ${filterBab === c.id ? "selected" : ""}>${escapeHtml(c.number + " - " + c.title)}</option>`;
+            });
+
+            let tableBodyHtml = "";
+            if (filtered.length === 0) {
+                tableBodyHtml = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 28px; color: var(--slate-500);">
+                            Belum ada data riwayat nilai untuk filter kelas/materi yang dipilih.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                filtered.forEach(function (r, idx) {
+                    const viol = r.violations || 0;
+                    let proctorBadge = `<span class="badge badge-navy">Mode Latihan</span>`;
+                    if (r.mode === "Ulangan Harian") {
+                        proctorBadge = viol === 0
+                            ? `<span class="badge badge-emerald">Aman (0x)</span>`
+                            : `<span class="badge badge-garuda">Pelanggaran: ${viol}x${r.autoSubmitted ? " (Auto)" : ""}</span>`;
+                    }
+
+                    tableBodyHtml += `
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td style="white-space: nowrap;">${escapeHtml(r.date)}</td>
+                            <td>
+                                <strong>${escapeHtml(r.studentName)}</strong>
+                                <div style="font-size: 11px; color: var(--slate-500);">Absen: ${escapeHtml(r.studentAbsen)}</div>
+                            </td>
+                            <td><span class="badge badge-navy">${escapeHtml(r.studentClass)}</span></td>
+                            <td>${escapeHtml(r.babTitle)}</td>
+                            <td>${escapeHtml(r.mode)}</td>
+                            <td style="font-weight: 800; font-size: 14px;">${r.score} <span style="font-weight: 500; font-size: 11px; color: var(--slate-500);">(${r.correct}/${r.total})</span></td>
+                            <td>
+                                <span class="badge ${r.passed ? "badge-emerald" : "badge-garuda"}">
+                                    ${r.passed ? "TUNTAS (&ge; " + r.kkm + ")" : "REMEDIAL (&lt; " + r.kkm + ")"}
+                                </span>
+                            </td>
+                            <td>${proctorBadge}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById("app-root").innerHTML = `
+                <div class="fade-in">
+                    <div class="section-heading">
+                        <span>Riwayat &amp; Rekap Nilai Siswa (Kelas 8A – 8I)</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;" class="no-print">
+                            <button type="button" class="btn btn-outline" onclick="window.print()">Cetak Rekap</button>
+                            <button type="button" class="btn btn-emerald" onclick="exportHistoryCSV()">Ekspor CSV</button>
+                            <button type="button" class="btn btn-danger-soft" onclick="confirmClearHistory()">Hapus Riwayat</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Peserta</div>
+                            <div class="stat-value">${totalItems} <span style="font-size: 13px; font-weight: 600; color: var(--slate-500);">sesi</span></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Rata-Rata Nilai</div>
+                            <div class="stat-value">${avgScore}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Ketuntasan (KKM &ge; ${getSettings().kkm})</div>
+                            <div class="stat-value" style="color: var(--emerald-600);">${passRate}% <span style="font-size: 13px; font-weight: 600; color: var(--slate-500);">(${passedCount}/${totalItems})</span></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Peserta Tanpa Pelanggaran</div>
+                            <div class="stat-value" style="color: var(--navy-800);">${cleanRate}% <span style="font-size: 13px; font-weight: 600; color: var(--slate-500);">(${cleanProctorCount}/${totalItems})</span></div>
+                        </div>
+                    </div>
+
+                    <div class="panel-card no-print">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+                            <div>
+                                <label class="form-label" for="filter-class">Filter Kelas (8A–8I)</label>
+                                <select id="filter-class" class="form-control" onchange="updateHistoryFilters()">
+                                    ${classOptionsHtml}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="filter-bab">Filter Materi / Bab</label>
+                                <select id="filter-bab" class="form-control" onchange="updateHistoryFilters()">
+                                    ${babOptionsHtml}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="filter-mode">Filter Mode Pengerjaan</label>
+                                <select id="filter-mode" class="form-control" onchange="updateHistoryFilters()">
+                                    <option value="all" ${filterMode === "all" ? "selected" : ""}>Semua Mode</option>
+                                    <option value="Quiz" ${filterMode === "Quiz" ? "selected" : ""}>Mode Quiz</option>
+                                    <option value="Ulangan Harian" ${filterMode === "Ulangan Harian" ? "selected" : ""}>Mode Ulangan Harian</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-card" style="padding: 0; overflow: hidden;">
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Waktu</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Kelas</th>
+                                        <th>Materi Bab</th>
+                                        <th>Mode</th>
+                                        <th>Skor</th>
+                                        <th>Status KKM</th>
+                                        <th>Status Pengawas</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${tableBodyHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // N. TAB PANEL GURU (PENGATURAN KKM 85, DURASI, BATAS PELANGGARAN & BANK SOAL)
+        // =====================================================================
+        function handleSaveTeacherSettings(event) {
+            event.preventDefault();
+            const kkmVal = Number(document.getElementById("set-kkm").value);
+            const durBab = Number(document.getElementById("set-dur-bab").value);
+            const durMixed = Number(document.getElementById("set-dur-mixed").value);
+            const maxViol = Number(document.getElementById("set-max-viol").value);
+
+            saveSettings({
+                kkm: Math.min(100, Math.max(50, kkmVal || 85)),
+                durationBab: Math.min(120, Math.max(5, durBab || 30)),
+                durationMixed: Math.min(180, Math.max(10, durMixed || 45)),
+                maxViolations: Math.min(10, Math.max(1, maxViol || 3))
+            });
+
+            showToast("Pengaturan KKM, durasi ujian, dan batas pelanggaran berhasil disimpan.");
+            renderGuruView();
+        }
+
+        function handleAddCustomQuestion(event) {
+            event.preventDefault();
+            const bab = document.getElementById("new-q-bab").value;
+            const question = document.getElementById("new-q-text").value.trim();
+            const optA = document.getElementById("new-q-a").value.trim();
+            const optB = document.getElementById("new-q-b").value.trim();
+            const optC = document.getElementById("new-q-c").value.trim();
+            const optD = document.getElementById("new-q-d").value.trim();
+            const answer = Number(document.getElementById("new-q-ans").value);
+            const explanation = document.getElementById("new-q-exp").value.trim() || "Sesuai materi buku Pendidikan Pancasila Kelas VIII Kemendikbudristek 2023.";
+
+            if (!question || !optA || !optB || !optC || !optD) {
+                showToast("Mohon lengkapi teks pertanyaan dan keempat pilihan jawaban (A–D).");
+                return;
+            }
+
+            const customList = getCustomQuestions();
+            customList.push({
+                id: "custom_" + Date.now(),
+                bab: bab,
+                question: question,
+                options: [optA, optB, optC, optD],
+                answer: answer,
+                explanation: explanation,
+                isCustom: true
+            });
+            saveCustomQuestions(customList);
+
+            showToast("Soal baru berhasil ditambahkan ke Bank Soal.");
+            renderGuruView();
+        }
+
+        function deleteCustomQuestion(id) {
+            const updated = getCustomQuestions().filter(function (q) { return q.id !== id; });
+            saveCustomQuestions(updated);
+            showToast("Soal kustom berhasil dihapus.");
+            renderGuruView();
+        }
+
+        function renderGuruView() {
+            const settings = getSettings();
+            const allQ = getAllMCQuestions();
+            const letters = ["A", "B", "C", "D"];
+
+            const filteredBank = teacherFilterBab === "all"
+                ? allQ
+                : allQ.filter(function (q) { return q.bab === teacherFilterBab; });
+
+            let bankRowsHtml = "";
+            filteredBank.forEach(function (q, idx) {
+                const babLabel = q.bab.toUpperCase().replace("BAB", "Bab ");
+                bankRowsHtml += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><span class="badge badge-navy">${escapeHtml(babLabel)}</span></td>
+                        <td style="white-space: pre-line;">${escapeHtml(q.question)}</td>
+                        <td><span class="badge badge-emerald">${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}</span></td>
+                        <td>
+                            ${q.isCustom
+                                ? `<button type="button" class="btn btn-danger-soft" style="padding: 4px 10px; font-size: 11px;" onclick="deleteCustomQuestion('${q.id}')">Hapus</button>`
+                                : `<span style="font-size: 11px; color: var(--slate-500);">Buku Resmi</span>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById("app-root").innerHTML = `
+                <div class="fade-in">
+                    <div class="section-heading">
+                        <span>Panel Guru &bull; Pengaturan Evaluasi &amp; Bank Soal</span>
+                    </div>
+
+                    <div class="grid-2">
+                        <form class="panel-card" onsubmit="handleSaveTeacherSettings(event)">
+                            <h3 style="font-size: 15.5px; font-weight: 800; color: var(--navy-900); margin-bottom: 14px;">Pengaturan KKM, Timer &amp; Pengawas</h3>
+                            <div class="form-group">
+                                <label class="form-label" for="set-kkm">Nilai KKM (Default: 85)</label>
+                                <input type="number" id="set-kkm" class="form-control" min="50" max="100" value="${settings.kkm}" required>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="set-dur-bab">Durasi Ulangan per Bab (Menit)</label>
+                                    <input type="number" id="set-dur-bab" class="form-control" min="5" max="120" value="${settings.durationBab}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="set-dur-mixed">Durasi Ujian Campuran (Menit)</label>
+                                    <input type="number" id="set-dur-mixed" class="form-control" min="10" max="180" value="${settings.durationMixed}" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="set-max-viol">Batas Maksimal Pelanggaran Pengawas (Default: 3x)</label>
+                                <input type="number" id="set-max-viol" class="form-control" min="1" max="10" value="${settings.maxViolations}" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+                        </form>
+
+                        <form class="panel-card" onsubmit="handleAddCustomQuestion(event)">
+                            <h3 style="font-size: 15.5px; font-weight: 800; color: var(--navy-900); margin-bottom: 14px;">Tambah Soal Pilihan Ganda Baru</h3>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="new-q-bab">Pilih Bab</label>
+                                    <select id="new-q-bab" class="form-control">
+                                        <option value="bab1">Bab 1: Pancasila dalam Kehidupan Bangsaku</option>
+                                        <option value="bab2">Bab 2: Pedoman Negaraku</option>
+                                        <option value="bab3">Bab 3: Peraturan di Negaraku</option>
+                                        <option value="bab4">Bab 4: Melestarikan Budaya Bangsaku</option>
+                                        <option value="bab5">Bab 5: Merawat Keutuhan Bangsa dan Negaraku</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="new-q-ans">Kunci Jawaban Benar</label>
+                                    <select id="new-q-ans" class="form-control">
+                                        <option value="0">Pilihan A</option>
+                                        <option value="1">Pilihan B</option>
+                                        <option value="2">Pilihan C</option>
+                                        <option value="3">Pilihan D</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="new-q-text">Pertanyaan Soal *</label>
+                                <textarea id="new-q-text" class="form-control" rows="2" required placeholder="Tuliskan pertanyaan soal..."></textarea>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group"><input type="text" id="new-q-a" class="form-control" required placeholder="Pilihan A"></div>
+                                <div class="form-group"><input type="text" id="new-q-b" class="form-control" required placeholder="Pilihan B"></div>
+                                <div class="form-group"><input type="text" id="new-q-c" class="form-control" required placeholder="Pilihan C"></div>
+                                <div class="form-group"><input type="text" id="new-q-d" class="form-control" required placeholder="Pilihan D"></div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="new-q-exp" class="form-control" placeholder="Pembahasan singkat kunci jawaban (opsional)">
+                            </div>
+                            <button type="submit" class="btn btn-navy">Tambah ke Bank Soal</button>
+                        </form>
+                    </div>
+
+                    <div class="panel-card" style="padding: 0; overflow: hidden;">
+                        <div style="padding: 16px 20px; border-bottom: 1px solid var(--slate-200); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                            <div style="font-size: 15px; font-weight: 800; color: var(--navy-900);">Daftar Bank Soal Pilihan Ganda (${filteredBank.length} Soal)</div>
+                            <select class="form-control" style="max-width: 260px;" onchange="teacherFilterBab = this.value; renderGuruView();">
+                                <option value="all" ${teacherFilterBab === "all" ? "selected" : ""}>Semua Bab (1 – 5)</option>
+                                <option value="bab1" ${teacherFilterBab === "bab1" ? "selected" : ""}>Bab 1</option>
+                                <option value="bab2" ${teacherFilterBab === "bab2" ? "selected" : ""}>Bab 2</option>
+                                <option value="bab3" ${teacherFilterBab === "bab3" ? "selected" : ""}>Bab 3</option>
+                                <option value="bab4" ${teacherFilterBab === "bab4" ? "selected" : ""}>Bab 4</option>
+                                <option value="bab5" ${teacherFilterBab === "bab5" ? "selected" : ""}>Bab 5</option>
+                            </select>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Bab</th>
+                                        <th>Pertanyaan</th>
+                                        <th>Kunci Jawaban</th>
+                                        <th>Sumber / Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${bankRowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // O. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+        // =====================================================================
+        window.onload = function () {
+            renderCurrentView();
+        };
+    </script>
+</body>
+</html>
